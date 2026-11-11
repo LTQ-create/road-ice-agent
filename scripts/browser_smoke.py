@@ -1,0 +1,166 @@
+"""One real-browser acceptance walkthrough and a silent Demo recording.
+
+Requires the server at --url and the optional requirements-browser.txt.
+Uses installed Microsoft Edge; does not download a full browser.
+"""
+import argparse
+import asyncio
+import json
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault("PLAYWRIGHT_BROWSERS_PATH", str(ROOT / ".cache/ms-playwright"))
+
+from playwright.async_api import async_playwright, expect
+
+
+async def run_browser(url: str, output: Path):
+    output.mkdir(parents=True, exist_ok=True)
+    checks = []
+    errors = []
+    external = []
+    responses = []
+    report = {"checked_at": datetime.now(timezone.utc).isoformat(), "kind": "real_browser", "status": "failed", "checks": checks}
+    async with async_playwright() as playwright:
+        browser = await playwright.chromium.launch(channel="msedge", headless=True)
+        context = await browser.new_context(
+            viewport={"width": 1440, "height": 1080}, device_scale_factor=1,
+            locale="zh-CN", timezone_id="Asia/Shanghai", reduced_motion="reduce",
+            record_video_dir=str(output / "raw-video"),
+            record_video_size={"width": 1440, "height": 1080},
+        )
+        page = await context.new_page()
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
+        page.on("response", lambda response: responses.append({"path": response.url.replace(url, ""), "status": response.status}) if "/api/" in response.url else None)
+
+        async def offline_page(route):
+            if route.request.url.startswith(url + "/") or route.request.url == url:
+                await route.continue_()
+            else:
+                external.append(route.request.url)
+                await route.abort()
+
+        await page.route("**/*", offline_page)
+
+        async def evaluate_click(locator):
+            async with page.expect_response(lambda response: response.url.endswith("/evaluate") and response.request.method == "POST") as response:
+                await locator.click()
+            actual = await response.value
+            assert actual.status == 200, await actual.text()
+            state = await actual.json()
+            await expect(page.locator(".working-toast")).to_have_count(0)
+            return state
+
+        async def top():
+            await page.evaluate("window.scrollTo(0, 0)")
+            await page.wait_for_timeout(700)
+
+        async def create_click(locator, scenario_id):
+            async with page.expect_response(lambda response: response.url.endswith("/api/scenarios/" + scenario_id + "/runs") and response.request.method == "POST") as response:
+                await locator.click()
+            actual = await response.value
+            assert actual.status == 201, await actual.text()
+            state = await actual.json()
+            await expect(page.locator(".scenario-option.selected")).to_contain_text(state["scenario"]["title"])
+            await expect(page.locator(".working-toast")).to_have_count(0)
+            return state
+
+        try:
+            await page.goto(url, wait_until="networkidle")
+            await expect(page.get_by_test_id("coverage")).to_contain_text("33%")
+            await expect(page.get_by_test_id("road-detail")).to_contain_text("无法判断")
+            await expect(page.locator(".road-label")).to_have_count(6)
+            checks.append("B baseline: 2/6 covered; R03 unknown; six map road labels rendered")
+            await page.screenshot(path=str(output / "overview.png"), full_page=True)
+            await page.wait_for_timeout(2500)
+
+            state = await evaluate_click(page.get_by_test_id("next-step"))
+            original_id = state["run_id"]
+            assert state["assessment"]["metrics"]["covered_count"] == 3
+            await expect(page.get_by_test_id("coverage")).to_contain_text("50%")
+            await expect(page.get_by_test_id("road-detail").locator(".risk-badge")).to_have_text("高风险")
+            checks.append("B mobile submission: real POST updated R03, coverage 3/6 and completeness 6/12")
+            await top()
+            await page.screenshot(path=str(output / "mobile-observation.png"), full_page=True)
+            await page.wait_for_timeout(3000)
+
+            state = await evaluate_click(page.get_by_test_id("next-step"))
+            assert state["assessment"]["metrics"]["covered_count"] == 3
+            await page.locator(".road-label").filter(has_text="R04").click()
+            await expect(page.get_by_test_id("road-detail").locator(".risk-badge")).to_have_text("无法判断")
+            checks.append("B passage-only: R04 remains unknown and coverage does not increase")
+            await top()
+            await page.wait_for_timeout(2200)
+
+            await page.get_by_label("目标路段").select_option("R03")
+            await page.get_by_test_id("surface-temperature").fill("3")
+            await page.get_by_test_id("surface-wet").select_option("false")
+            state = await evaluate_click(page.get_by_test_id("evaluate-manual"))
+            assert next(risk for risk in state["assessment"]["risks"] if risk["road_id"] == "R03")["risk_level"] == "low"
+            await expect(page.get_by_test_id("road-detail").locator(".risk-badge")).to_have_text("低风险")
+            checks.append("Manual input: actual backend evaluation, selected detail and event update to low")
+            await page.wait_for_timeout(1500)
+
+            state = await evaluate_click(page.get_by_test_id("expire-observations"))
+            assert state["assessment"]["metrics"]["counts"]["unknown"] == 6
+            assert any(event["event_type"] == "evidence_lost" for event in state["events"])
+            checks.append("Freshness: +35 minutes produces unknown and evidence_lost, not risk clearance")
+            await page.wait_for_timeout(1500)
+
+            reset = await create_click(page.get_by_test_id("reset-scenario"), "B")
+            await expect(page.get_by_test_id("coverage")).to_contain_text("33%")
+            await expect(page.get_by_test_id("road-detail")).to_contain_text("无法判断")
+            assert original_id != reset["run_id"]
+            checks.append("Reset: independent run returns to reproducible B baseline")
+
+            await create_click(page.get_by_test_id("scenario-A"), "A")
+            await expect(page.get_by_test_id("road-detail").locator(".risk-badge")).to_have_text("低风险")
+            await evaluate_click(page.get_by_test_id("next-step"))
+            await expect(page.get_by_test_id("road-detail").locator(".risk-badge")).to_have_text("关注")
+            await evaluate_click(page.get_by_test_id("next-step"))
+            await expect(page.get_by_test_id("road-detail").locator(".risk-badge")).to_have_text("高风险")
+            checks.append("A: 3C -> 1C -> -1C causes low -> watch -> high in rendered UI")
+            await top()
+            await page.wait_for_timeout(1800)
+
+            await create_click(page.get_by_test_id("scenario-C"), "C")
+            await expect(page.get_by_test_id("road-detail").locator(".risk-badge")).to_have_text("高风险")
+            await page.locator(".road-label").filter(has_text="R01").click()
+            await expect(page.get_by_test_id("road-detail").locator(".risk-badge")).to_have_text("低风险")
+            checks.append("C: R02 high and R01 low under one shared weather context")
+            await page.wait_for_timeout(1500)
+
+            await page.get_by_test_id("cooperation-tab").click()
+            await expect(page.get_by_role("heading", name="先从一条路段开始。")).to_be_visible()
+            await expect(page.locator(".boundary-card")).to_contain_text("尚未实现可信数据空间")
+            await top()
+            await page.screenshot(path=str(output / "cooperation.png"), full_page=True)
+            await page.wait_for_timeout(3000)
+            checks.append("Cooperation page: trial request, field list and proposed boundary clearly visible")
+            assert not errors, errors
+            assert not external, external
+            assert all(response["status"] < 400 for response in responses), responses
+            report.update({"status": "passed", "browser": browser.version, "console_errors": errors, "external_page_requests": external, "api_responses": responses})
+        except Exception as error:
+            report.update({"error": str(error), "console_errors": errors, "external_page_requests": external, "api_responses": responses})
+            await page.screenshot(path=str(output / "browser-failure.png"), full_page=True)
+            raise
+        finally:
+            video = page.video
+            await context.close()
+            if video:
+                await video.save_as(str(output / "demo.webm"))
+            await browser.close()
+            (output / "browser-verification.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({"status": report["status"], "checks": len(checks), "video": str(output / "demo.webm")}, ensure_ascii=True))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--url", default="http://127.0.0.1:8000")
+    parser.add_argument("--output", default=str(ROOT / "artifacts"))
+    options = parser.parse_args()
+    asyncio.run(run_browser(options.url.rstrip("/"), Path(options.output)))

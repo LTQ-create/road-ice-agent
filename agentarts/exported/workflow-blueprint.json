@@ -1,0 +1,67 @@
+{
+  "format": "road-ice-agent-node-blueprint-v1",
+  "notice": "节点配置说明，不是官方可导入DSL；实际发布需在有权限的AgentArts控制台完成。",
+  "deployment_status": "not_deployed",
+  "workflow_version": "road-ice-demo-0.1.0",
+  "rule_version": "0.1.0",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "inputs": {
+        "snapshot": "String, required"
+      }
+    },
+    {
+      "id": "risk_node",
+      "type": "code",
+      "language": "Python3.9",
+      "source": "risk_node.py",
+      "inputs": {
+        "snapshot": "start.snapshot"
+      },
+      "outputs": {
+        "result": "Object",
+        "result_json": "String"
+      }
+    },
+    {
+      "id": "explanation",
+      "type": "llm",
+      "model": "填入实际开通且支持API调用的模型",
+      "prompt": "llm-prompt.txt",
+      "temperature": 0,
+      "max_tokens": 400,
+      "inputs": {
+        "result_json": "risk_node.result_json"
+      },
+      "outputs": {
+        "text": "String"
+      }
+    },
+    {
+      "id": "end_node",
+      "type": "code",
+      "source": "end_node.py",
+      "inputs": {
+        "result_json": "risk_node.result_json",
+        "explanation": "explanation.text",
+        "workflow_version": "road-ice-demo-0.1.0",
+        "model_id": "填入实际模型ID"
+      },
+      "outputs": {
+        "output_json": "String"
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "output": "end_node.output_json（原样输出，不加Markdown代码围栏）"
+    }
+  ],
+  "publish": {
+    "auth": "API Key",
+    "invocation": "POST /runtimes/{runtime_name}/invocations",
+    "required_header": "x-hw-agentarts-session-id"
+  }
+}

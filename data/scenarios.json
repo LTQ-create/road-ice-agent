@@ -1,0 +1,36 @@
+[
+  {
+    "id":"B","title":"移动观测补充","subtitle":"让观测缺口变成下一步行动","description":"桥梁南段缺少固定观测。车辆带来有效路温与湿润状态后，更新路段判断；只有轨迹经过的匝道仍然无法判断。","target_road_id":"R03",
+    "initial_observations":[
+      {"road_id":"R01","observed_at":"2026-01-15T22:00:00Z","surface_temperature_c":3.0,"surface_wet":true,"source_kind":"fixed","source_label":"模拟固定观测点 F01"},
+      {"road_id":"R02","observed_at":"2026-01-15T22:00:00Z","surface_temperature_c":1.0,"surface_wet":true,"source_kind":"fixed","source_label":"模拟固定观测点 F02"}
+    ],
+    "steps":[
+      {"title":"固定观测基线","description":"2 / 6 条路段具备有效观测。选择灰色路段，查看缺少哪些证据。","as_of":"2026-01-15T22:00:00Z","weather":{"air_temperature_c":-1.0,"precipitation_mm_h":0.2},"observations":[],"mobile_position_index":0},
+      {"title":"提交移动观测","description":"车辆在 R03 提交有效路温 −1°C 与湿润状态，覆盖增至 3 / 6。","as_of":"2026-01-15T22:05:00Z","weather":{"air_temperature_c":-1.0,"precipitation_mm_h":0.2},"observations":[{"road_id":"R03","observed_at":"2026-01-15T22:05:00Z","surface_temperature_c":-1.0,"surface_wet":true,"source_kind":"mobile","source_label":"模拟巡检车 M01"}],"mobile_position_index":6},
+      {"title":"经过不等于观测","description":"车辆经过 R04，但没有提交路面观测。R04 保持无法判断，覆盖不会增加。","as_of":"2026-01-15T22:10:00Z","weather":{"air_temperature_c":-1.0,"precipitation_mm_h":0.2},"observations":[],"mobile_position_index":11}
+    ]
+  },
+  {
+    "id":"A","title":"条件逐步变化","subtitle":"同一路段，证据变化，判断随之更新","description":"湿润路段的路温由 3°C 下降到 1°C，再到 −1°C。所有数值都是显式演示输入，不是气温到路温的预测。","target_road_id":"R01",
+    "initial_observations":[
+      {"road_id":"R01","observed_at":"2026-01-15T22:00:00Z","surface_temperature_c":3.0,"surface_wet":true,"source_kind":"fixed","source_label":"模拟固定观测点 F01"},
+      {"road_id":"R02","observed_at":"2026-01-15T22:00:00Z","surface_temperature_c":3.0,"surface_wet":false,"source_kind":"fixed","source_label":"模拟固定观测点 F02"}
+    ],
+    "steps":[
+      {"title":"路温 3°C","description":"路面湿润，路温高于演示关注阈值。","as_of":"2026-01-15T22:00:00Z","weather":{"air_temperature_c":2.0,"precipitation_mm_h":0.5},"observations":[],"mobile_position_index":0},
+      {"title":"路温 1°C","description":"路温降至 0–2°C 区间，触发关注。","as_of":"2026-01-15T22:05:00Z","weather":{"air_temperature_c":0.0,"precipitation_mm_h":0.5},"observations":[{"road_id":"R01","observed_at":"2026-01-15T22:05:00Z","surface_temperature_c":1.0,"surface_wet":true,"source_kind":"fixed","source_label":"模拟固定观测点 F01"}],"mobile_position_index":0},
+      {"title":"路温 −1°C","description":"路温不高于 0°C 且有湿润证据，触发高风险。","as_of":"2026-01-15T22:10:00Z","weather":{"air_temperature_c":-2.0,"precipitation_mm_h":0.5},"observations":[{"road_id":"R01","observed_at":"2026-01-15T22:10:00Z","surface_temperature_c":-1.0,"surface_wet":true,"source_kind":"fixed","source_label":"模拟固定观测点 F01"}],"mobile_position_index":0}
+    ]
+  },
+  {
+    "id":"C","title":"相近天气，不同路面","subtitle":"区域天气无法替代路面观测","description":"同一气象背景下，湿润的 R01 路温为 3°C，R02 为 −1°C。点击两条路段比较实际输入与判断。","target_road_id":"R02",
+    "initial_observations":[
+      {"road_id":"R01","observed_at":"2026-01-15T22:00:00Z","surface_temperature_c":3.0,"surface_wet":true,"source_kind":"fixed","source_label":"模拟固定观测点 F01"},
+      {"road_id":"R02","observed_at":"2026-01-15T22:00:00Z","surface_temperature_c":-1.0,"surface_wet":true,"source_kind":"fixed","source_label":"模拟固定观测点 F02"}
+    ],
+    "steps":[
+      {"title":"比较 R01 与 R02","description":"两条路段使用相同气象背景，差异来自实际加载的模拟路面观测。","as_of":"2026-01-15T22:00:00Z","weather":{"air_temperature_c":-1.0,"precipitation_mm_h":0.5},"observations":[],"mobile_position_index":0}
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "type": "FeatureCollection",
+  "name": "六路段示意路网（人工构造，不对应真实道路）",
+  "simulated": true,
+  "features": [
+    {"type":"Feature","properties":{"road_id":"R01","name":"西侧连接路","road_type":"城市道路","description":"固定观测点 F01 所在路段"},"geometry":{"type":"LineString","coordinates":[[126.600,45.740],[126.605,45.741],[126.610,45.742]]}},
+    {"type":"Feature","properties":{"road_id":"R02","name":"示意桥梁·北段","road_type":"桥梁","description":"固定观测点 F02 所在路段"},"geometry":{"type":"LineString","coordinates":[[126.610,45.742],[126.614,45.744],[126.617,45.746]]}},
+    {"type":"Feature","properties":{"road_id":"R03","name":"示意桥梁·南段","road_type":"桥梁","description":"移动观测补充的目标路段"},"geometry":{"type":"LineString","coordinates":[[126.617,45.746],[126.620,45.748],[126.625,45.749]]}},
+    {"type":"Feature","properties":{"road_id":"R04","name":"东侧匝道","road_type":"匝道","description":"车辆经过但不提交观测，用于演示轨迹与覆盖的区别"},"geometry":{"type":"LineString","coordinates":[[126.614,45.744],[126.618,45.741],[126.623,45.739]]}},
+    {"type":"Feature","properties":{"road_id":"R05","name":"南侧支路","road_type":"支路","description":"尚无有效路面观测"},"geometry":{"type":"LineString","coordinates":[[126.605,45.741],[126.608,45.735],[126.615,45.734]]}},
+    {"type":"Feature","properties":{"road_id":"R06","name":"园区连接路","road_type":"园区道路","description":"尚无有效路面观测"},"geometry":{"type":"LineString","coordinates":[[126.625,45.749],[126.631,45.748],[126.635,45.745]]}}
+  ],
+  "fixed_points": [
+    {"id":"F01","road_id":"R01","name":"固定观测点 F01","coordinates":[126.605,45.741]},
+    {"id":"F02","road_id":"R02","name":"固定观测点 F02","coordinates":[126.614,45.744]}
+  ],
+  "mobile_route": [[126.600,45.740],[126.605,45.741],[126.610,45.742],[126.614,45.744],[126.617,45.746],[126.620,45.748],[126.625,45.749],[126.620,45.748],[126.617,45.746],[126.614,45.744],[126.618,45.741],[126.623,45.739]]
+}

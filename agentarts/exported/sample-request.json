@@ -1,0 +1,5 @@
+{
+  "inputs": {
+    "snapshot": "{\"roads\": [{\"road_id\": \"R01\"}], \"observations\": [{\"id\": \"sample-mobile-01\", \"road_id\": \"R01\", \"observed_at\": \"2026-01-15T22:05:00Z\", \"observed_at_s\": 1768514700.0, \"surface_temperature_c\": -1.0, \"surface_wet\": true, \"source_kind\": \"mobile\", \"source_label\": \"模拟巡检车 M01\", \"simulated\": true}], \"as_of\": \"2026-01-15T22:05:00Z\", \"as_of_s\": 1768514700.0}"
+  }
+}

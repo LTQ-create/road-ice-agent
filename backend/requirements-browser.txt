@@ -1,0 +1,2 @@
+# Optional validation/recording tools, not required to run the Demo.
+playwright==1.64.1

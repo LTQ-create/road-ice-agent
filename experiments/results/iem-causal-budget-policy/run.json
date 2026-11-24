@@ -1,0 +1,52 @@
+{
+  "source_experiment": "artifacts\\iem-local-thermal-transfer",
+  "inputs_sha256": {
+    "predictions.csv.gz": "4095cddd30cac844b40fc2590ff6ef97fd1cfdb6b01fe245905f6d85ecbb6d0a",
+    "metrics.csv": "8394d3a10894789e39da5914c3becf6f1cd0e878eca238a598283c9e61f2bb44",
+    "rolling-metrics.csv": "36d9a3457dd028ae16cf6d39801159115ea440fc7a47356a4b0d4c5a975e538b"
+  },
+  "calibration_task_budget": 833,
+  "policies": {
+    "prior_calibration": "Static cutoffs from the parent run; negatives of the reference model set the workload.",
+    "station_rolling": "Per-station 14-day score quantile from the parent run, tuned to the same budget.",
+    "global_rolling": "Network-wide 14-day score quantile, left-closed so cutoffs only use earlier issuances, tuned on the calibration tuning window to the same task budget (warm-up 7 days, minimum 1500 pooled scores)."
+  },
+  "tuned_quantiles": {
+    "fixed": {
+      "quantile": 0.9945068359375001,
+      "fallback_cutoff": 0.010602852202105
+    },
+    "both": {
+      "quantile": 0.9795166015625,
+      "fallback_cutoff": 0.0465902996202248
+    },
+    "physical_boosted": {
+      "quantile": 0.9927490234374999,
+      "fallback_cutoff": 0.2137420595683859
+    },
+    "local_thermal": {
+      "quantile": 0.992724609375,
+      "fallback_cutoff": 0.1906753151245229
+    }
+  },
+  "tuned_causal_quantiles": {
+    "fixed": {
+      "quantile": 0.994140625,
+      "fallback_cutoff": 0.0105945271592611
+    },
+    "both": {
+      "quantile": 0.984375,
+      "fallback_cutoff": 0.0506669943077151
+    },
+    "physical_boosted": {
+      "quantile": 0.993115234375,
+      "fallback_cutoff": 0.2104869372089278
+    },
+    "local_thermal": {
+      "quantile": 0.99306640625,
+      "fallback_cutoff": 0.189426407168753
+    }
+  },
+  "transfer": "Michigan-tuned quantiles replayed on the Indiana external holdout without retuning.",
+  "question": "Does pooling stations stop the rolling threshold from drifting past fixable ice events?"
+}

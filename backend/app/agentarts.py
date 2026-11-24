@@ -15,11 +15,15 @@ def utc_now():
 
 def template_explanation(result: dict) -> str:
     counts = result["metrics"]["counts"]
-    return (
+    summary = (
         f"本次模拟评估：高风险 {counts['high']} 条、关注 {counts['watch']} 条、"
         f"低风险 {counts['low']} 条、无法判断 {counts['unknown']} 条。"
-        "请优先核查高风险路段，并为证据不足路段补充路温与湿润状态。"
     )
+    queue = result["inspection_queue"]
+    if queue:
+        first = queue[0]
+        return summary + f"当前首项为 {first['road_id']}。{first['suggestion']}"
+    return summary + "当前仍需保持例行观测。"
 
 
 def extract_output(body: str, content_type: str) -> dict:

@@ -7,12 +7,13 @@ from pathlib import Path
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .agentarts import AgentArts, utc_now
 from .config import ROOT, Settings, load_settings
-from .schemas import EvaluateRequest, Observation
+from .inspections import add_control_case, inspection_dataset, reconcile_cases
+from .schemas import ControlInspection, EvaluateRequest, InspectionReceipt, Observation, SurfaceForecast
 from .storage import Store
 
 
@@ -21,13 +22,43 @@ def iso_utc(value: datetime):
 
 
 def normalize_observation(observation: Observation):
-    result = observation.model_dump(mode="json")
+    result = observation.model_dump(mode="json", exclude={"received_at"})
     result.update({
         "id": str(uuid4()),
         "observed_at": iso_utc(observation.observed_at),
         "observed_at_s": observation.observed_at.timestamp(),
     })
+    if observation.received_at is not None:
+        result["received_at"] = iso_utc(observation.received_at)
+        result["received_at_s"] = observation.received_at.timestamp()
     return result
+
+
+def merge_surface_forecasts(
+    saved: dict, incoming: list[SurfaceForecast], road_ids: set[str], as_of: datetime,
+) -> dict:
+    cutoff = as_of.timestamp()
+    active = {road_id: reading for road_id, reading in saved.items() if reading["target_at_s"] > cutoff}
+    seen = set()
+    for forecast in incoming:
+        road_id = forecast.road_id
+        if road_id not in road_ids or road_id in seen:
+            raise HTTPException(422, "预测须对应示意路网中的不同路段")
+        seen.add(road_id)
+        if not forecast.issued_at <= as_of < forecast.target_at:
+            raise HTTPException(422, "预测尚未发报或已超过适用时刻")
+        normalized = {
+            **forecast.model_dump(mode="json"),
+            "issued_at": iso_utc(forecast.issued_at),
+            "target_at": iso_utc(forecast.target_at),
+            "issued_at_s": forecast.issued_at.timestamp(),
+            "target_at_s": forecast.target_at.timestamp(),
+        }
+        previous = active.get(road_id)
+        if previous and previous["issued_at_s"] >= normalized["issued_at_s"] and previous != normalized:
+            raise HTTPException(422, "预测早于已保存版本，或与同刻预测冲突")
+        active[road_id] = normalized
+    return active
 
 
 def add_events(state: dict, previous: dict, result: dict, evaluation: dict):
@@ -95,6 +126,8 @@ def create_app(settings: Settings | None = None):
                 raise HTTPException(422, "观测 road_id 不属于示意路网")
             if observation.observed_at > as_of:
                 raise HTTPException(422, "观测时间不能晚于评估时间")
+            if observation.received_at is not None and observation.received_at > as_of:
+                raise HTTPException(422, "观测尚未上传到系统")
             new_observations.append(normalize_observation(observation))
         if request.step_index is not None:
             if not state["step_index"] <= request.step_index <= state["step_index"] + 1:
@@ -103,13 +136,18 @@ def create_app(settings: Settings | None = None):
                 raise HTTPException(422, "演示步骤不存在")
         if request.mobile_position_index is not None and request.mobile_position_index >= len(roads["mobile_route"]):
             raise HTTPException(422, "车辆位置不在模拟轨迹内")
+        forecasts = merge_surface_forecasts(
+            state.get("surface_forecasts", {}), request.surface_forecasts, road_ids, as_of,
+        )
 
         # State is loaded as a fresh object. No write is committed before all
         # validation and calculation complete.
         state["observations"].extend(new_observations)
+        state["surface_forecasts"] = forecasts
         payload = {
             "roads": [feature["properties"] for feature in roads["features"]],
             "observations": state["observations"],
+            "surface_forecasts": list(forecasts.values()),
             "as_of": iso_utc(as_of),
             "as_of_s": as_of.timestamp(),
         }
@@ -122,6 +160,7 @@ def create_app(settings: Settings | None = None):
             "explanation": explanation,
         }
         add_events(state, previous, result, evaluation)
+        reconcile_cases(state, result, evaluation["evaluation_id"])
         state["assessment"] = result
         state["evaluation"] = evaluation
         state["as_of"] = iso_utc(as_of)
@@ -137,6 +176,10 @@ def create_app(settings: Settings | None = None):
             "risk_levels": {risk["road_id"]: risk["risk_level"] for risk in result["risks"]},
             "metrics": result["metrics"],
             "execution_mode": execution["mode"],
+            "forecast_checks": {
+                risk["road_id"]: risk["surface_forecast"]
+                for risk in result["risks"] if risk["advance_check"]
+            },
         })
         store.save(state)
         return state
@@ -177,7 +220,9 @@ def create_app(settings: Settings | None = None):
             "events": [],
             "simulated": True,
         }
-        request = EvaluateRequest.model_validate({"as_of": step["as_of"], "observations": initial})
+        request = EvaluateRequest.model_validate({
+            "as_of": step["as_of"], "observations": initial, "surface_forecasts": step.get("surface_forecasts", []),
+        })
         return await apply_evaluation(state, request)
 
     @app.get("/api/runs/{run_id}")
@@ -194,6 +239,56 @@ def create_app(settings: Settings | None = None):
             if state is None:
                 raise HTTPException(404, "演示运行不存在")
             return await apply_evaluation(state, request)
+
+    @app.post("/api/runs/{run_id}/inspections/control")
+    async def create_control_inspection(run_id: str, request: ControlInspection):
+        async with locks[run_id]:
+            state = store.get(run_id)
+            if state is None:
+                raise HTTPException(404, "演示运行不存在")
+            if request.evaluation_id != state["evaluation"]["evaluation_id"]:
+                raise HTTPException(409, "路段评估已更新，请使用当前评估")
+            risk = next((item for item in state["assessment"]["risks"] if item["road_id"] == request.road_id), None)
+            if risk is None:
+                raise HTTPException(404, "路段不存在")
+            if request.road_id in state.get("active_inspections", {}):
+                raise HTTPException(409, "该路段已有核查建议，请回填原任务")
+            if risk["risk_level"] != "low":
+                raise HTTPException(409, "请从当前低风险路段登记对照核查")
+            if add_control_case(state, risk, request.evaluation_id):
+                store.save(state)
+            return state
+
+    @app.get("/api/runs/{run_id}/inspection-dataset")
+    def export_inspections(run_id: str):
+        state = store.get(run_id)
+        if state is None:
+            raise HTTPException(404, "演示运行不存在")
+        return JSONResponse(inspection_dataset(state), headers={
+            "Content-Disposition": 'attachment; filename="road-ice-inspections.json"',
+        })
+
+    @app.post("/api/runs/{run_id}/inspections/{case_id}/receipt")
+    async def record_inspection(run_id: str, case_id: str, request: InspectionReceipt):
+        async with locks[run_id]:
+            state = store.get(run_id)
+            case = state.get("inspection_cases", {}).get(case_id) if state else None
+            if case is None:
+                raise HTTPException(404, "核查任务不存在")
+            fields = request.model_dump()
+            existing = case["receipt"]
+            if existing:
+                if any(existing[key] != value for key, value in fields.items()):
+                    raise HTTPException(409, "该核查任务已有回执")
+                return state
+            case["receipt"] = {
+                **fields,
+                "inspected_at": state["as_of"],
+                "recorded_at": utc_now(),
+                "simulated": True,
+            }
+            store.save(state)
+            return state
 
     # The built SPA uses only tabs at /. API routes remain genuine JSON 404s.
     dist = ROOT / "frontend" / "dist"

@@ -1,15 +1,50 @@
+# ===== Python =====
 .venv/
+venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
-*.pyc
+.ruff_cache/
+*.egg-info/
+
+# ===== 密钥与本地配置 =====
 .env
 .env.*
 !.env.example
-node_modules/
-frontend/dist/
+
+# ===== 本地运行产物 =====
 runtime/
-artifacts/
-.cache/
 *.sqlite3
 *.sqlite3-shm
 *.sqlite3-wal
+artifacts/
+.cache/
+
+# ===== 前端 =====
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ===== 宣传片工程（Remotion）=====
+promo-film/node_modules/
+promo-film/.npm-cache/
+promo-film/.cache/
+promo-film/public/*.wav
+promo-film/audio/
+promo-film/out/
+
+# ===== 系统与编辑器 =====
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# ===== 大体积数据与归档（不进 Git，另行分发）=====
+*.zip
+*.mp4
+*.wav
+*.tif
+*.tiff
+*.grib
+*.nc

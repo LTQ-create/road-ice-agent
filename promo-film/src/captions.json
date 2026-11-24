@@ -1,0 +1,128 @@
+[
+  {
+    "text": "凌晨四点，冻雨刚停。",
+    "startMs": 650,
+    "endMs": 2760,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "南边一座桥，北边一条匝道。我先去哪儿？",
+    "startMs": 3850,
+    "endMs": 8410,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "预警收到了，两段路都泛着光。",
+    "startMs": 9250,
+    "endMs": 12055,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "光看反光，我说不准哪段有水，哪段已经冷下来了。",
+    "startMs": 13300,
+    "endMs": 17907,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "路观冰哨用固定站和天气数据，推算未来半小时的路表温度。",
+    "startMs": 20500,
+    "endMs": 26004,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "桥南接近冻结条件，得补观测。",
+    "startMs": 27900,
+    "endMs": 30901,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "已有摄像头看见桥面湿润，路温还得核实。",
+    "startMs": 32450,
+    "endMs": 36592,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "下一班公交装了测温设备，正好过桥。",
+    "startMs": 38250,
+    "endMs": 41768,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "它照常跑，顺路就测到了桥面温度。",
+    "startMs": 43000,
+    "endMs": 46318,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "路段、方向、时间都对得上，报文也过了质量校验。",
+    "startMs": 48250,
+    "endMs": 52824,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "湿润、低路温，桥南排到核查队首。",
+    "startMs": 54050,
+    "endMs": 57478,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "匝道继续待核。",
+    "startMs": 58550,
+    "endMs": 60035,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "值班员看过依据，确认派工。",
+    "startMs": 61350,
+    "endMs": 64073,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "［对讲机］先去桥南。",
+    "startMs": 65200,
+    "endMs": 66400,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "到底结没结冰，我到现场检查，再把结果填回工单。",
+    "startMs": 67100,
+    "endMs": 71959,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "爱荷华回放里，用同一站点更早的记录模拟补测。",
+    "startMs": 73100,
+    "endMs": 77444,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "半小时路温平均绝对误差，一点零七降到零点七零度。",
+    "startMs": 78250,
+    "endMs": 83295,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "出车前，我最想知道的，就是先查哪一段，为什么。",
+    "startMs": 84350,
+    "endMs": 88980,
+    "timestampMs": null,
+    "confidence": null
+  }
+]

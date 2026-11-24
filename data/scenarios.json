@@ -32,5 +32,54 @@
     "steps":[
       {"title":"比较 R01 与 R02","description":"两条路段使用相同气象背景，差异来自实际加载的模拟路面观测。","as_of":"2026-01-15T22:00:00Z","weather":{"air_temperature_c":-1.0,"precipitation_mm_h":0.5},"observations":[],"mobile_position_index":0}
     ]
+  },
+  {
+    "id":"D","title":"冰点前核查","subtitle":"用半小时路温预测安排提前核查","description":"桥梁南段当前湿润且路温高于 0°C。导入模拟路温预测后，系统建议提前复核。","target_road_id":"R03",
+    "initial_observations":[
+      {"road_id":"R03","observed_at":"2026-01-15T22:00:00Z","surface_temperature_c":0.8,"surface_wet":true,"source_kind":"manual","source_label":"模拟桥南核查记录"}
+    ],
+    "steps":[
+      {"title":"桥南湿润，实测 0.8°C","description":"实测风险为关注，清单建议跟踪路温。","as_of":"2026-01-15T22:00:00Z","weather":{"air_temperature_c":-1.0,"precipitation_mm_h":0.2},"observations":[],"mobile_position_index":0},
+      {"title":"导入半小时预测","description":"模拟预测路温 −0.2°C，清单建议提前核查。当前实测风险仍为关注。","as_of":"2026-01-15T22:00:00Z","weather":{"air_temperature_c":-1.0,"precipitation_mm_h":0.2},"observations":[],"mobile_position_index":0,"surface_forecasts":[{"road_id":"R03","issued_at":"2026-01-15T22:00:00Z","target_at":"2026-01-15T22:30:00Z","surface_temperature_c":-0.2,"model_id":"模拟路温预测"}]},
+      {"title":"收到现场实测","description":"实测 −0.4°C 且湿润，触发当前高风险。原预测已到目标时刻。","as_of":"2026-01-15T22:30:00Z","weather":{"air_temperature_c":-1.3,"precipitation_mm_h":0.2},"observations":[{"road_id":"R03","observed_at":"2026-01-15T22:30:00Z","surface_temperature_c":-0.4,"surface_wet":true,"source_kind":"manual","source_label":"模拟桥南核查记录"}],"mobile_position_index":0}
+    ]
+  },
+  {
+    "id": "E",
+    "title": "观测延迟上传",
+    "subtitle": "区分采集时刻和系统接收时刻",
+    "description": "移动测温在预报发出前采集，在发出后才送达。系统依据最新可用的观测更新核查建议。",
+    "target_road_id": "R03",
+    "initial_observations": [
+      {
+        "road_id": "R03", "observed_at": "2026-01-15T22:00:00Z", "surface_temperature_c": 0.8,
+        "surface_wet": true, "source_kind": "fixed", "source_label": "模拟桥南固定观测"
+      }
+    ],
+    "steps": [
+      {
+        "title": "初次发报", "description": "系统先依据已收到的固定观测和半小时路温预报，建议提前核查。",
+        "as_of": "2026-01-15T22:02:00Z", "weather": {"air_temperature_c": -1.0, "precipitation_mm_h": 0.2},
+        "observations": [], "mobile_position_index": 0,
+        "surface_forecasts": [
+          {
+            "road_id": "R03", "issued_at": "2026-01-15T22:02:00Z", "target_at": "2026-01-15T22:32:00Z",
+            "surface_temperature_c": -0.2, "model_id": "模拟首次路温预报"
+          }
+        ]
+      },
+      {
+        "title": "收到迟到的测温",
+        "description": "车辆采集的 0.6°C 路温延迟 4 分钟送达。当前为关注，先跟踪路温，等待使用新观测的预报。",
+        "as_of": "2026-01-15T22:05:00Z", "weather": {"air_temperature_c": -1.0, "precipitation_mm_h": 0.2},
+        "mobile_position_index": 1,
+        "observations": [
+          {
+            "road_id": "R03", "observed_at": "2026-01-15T22:01:00Z", "received_at": "2026-01-15T22:05:00Z",
+            "surface_temperature_c": 0.6, "source_kind": "mobile", "source_label": "模拟移动测温"
+          }
+        ]
+      }
+    ]
   }
 ]

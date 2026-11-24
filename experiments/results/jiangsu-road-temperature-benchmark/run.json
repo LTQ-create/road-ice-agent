@@ -1,0 +1,31 @@
+{
+  "lead_minutes": 30,
+  "error_limit_c": 1.0,
+  "required_coverage_each_fold_full_and_near_freezing": 0.95,
+  "adaptive_replay": "Updates only with target observations whose verification time is at or before issue.",
+  "blended_adaptive_selection": "25% trend and 75% 15-minute adaptive residual, selected after inspecting the folds; requires independent confirmation.",
+  "worst_fold_coverage": {
+    "adaptive_residual_15m": 0.9459888800635425,
+    "adaptive_residual_60m": 0.9446511433468501,
+    "adaptive_trend_15m": 0.9022835112692764,
+    "adaptive_trend_60m": 0.9264531435349941,
+    "blended_adaptive": 0.9503365243927929,
+    "persistence": 0.8080843178132963,
+    "residual_tree": 0.925672003678776,
+    "tail_weighted_residual": 0.7850842356088792,
+    "two_window_trend": 0.9285290628706999,
+    "weekly_refit": 0.95970068140964
+  },
+  "passed": {
+    "adaptive_residual_15m": false,
+    "adaptive_residual_60m": false,
+    "adaptive_trend_15m": false,
+    "adaptive_trend_60m": false,
+    "blended_adaptive": true,
+    "persistence": false,
+    "residual_tree": false,
+    "tail_weighted_residual": false,
+    "two_window_trend": false,
+    "weekly_refit": true
+  }
+}

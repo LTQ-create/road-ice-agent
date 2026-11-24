@@ -1,0 +1,87 @@
+{
+  "rule_version": "0.4.1",
+  "as_of": "2026-01-15T22:05:00Z",
+  "simulated": true,
+  "risks": [
+    {
+      "road_id": "R01",
+      "risk_level": "watch",
+      "evidence_status": "complete",
+      "evidence": {
+        "surface_temperature_c": {
+          "state": "valid",
+          "value": 0.8,
+          "sources": [
+            {
+              "observation_id": "sample-mobile-01",
+              "source_kind": "mobile",
+              "source_label": "模拟巡检车 M01",
+              "observed_at": "2026-01-15T22:05:00Z",
+              "age_seconds": 0.0,
+              "simulated": true,
+              "value": 0.8
+            }
+          ]
+        },
+        "surface_wet": {
+          "state": "valid",
+          "value": true,
+          "sources": [
+            {
+              "observation_id": "sample-mobile-01",
+              "source_kind": "mobile",
+              "source_label": "模拟巡检车 M01",
+              "observed_at": "2026-01-15T22:05:00Z",
+              "age_seconds": 0.0,
+              "simulated": true,
+              "value": true
+            }
+          ]
+        }
+      },
+      "data_issues": [],
+      "reasons": [
+        "有效路温位于 0–2°C 且路面湿润，触发关注规则。"
+      ],
+      "suggestion": "关注后续路温变化，必要时补充现场观测。",
+      "surface_forecast": {
+        "road_id": "R01",
+        "issued_at": "2026-01-15T22:05:00Z",
+        "issued_at_s": 1768514700.0,
+        "target_at": "2026-01-15T22:35:00Z",
+        "target_at_s": 1768516500.0,
+        "surface_temperature_c": -0.2,
+        "model_id": "模拟路温预测",
+        "simulated": true
+      },
+      "advance_check": true,
+      "as_of": "2026-01-15T22:05:00Z",
+      "rule_version": "0.4.1",
+      "simulated": true
+    }
+  ],
+  "inspection_queue": [
+    {
+      "road_id": "R01",
+      "kind": "check_before_freezing",
+      "priority": 2,
+      "priority_site": false,
+      "risk_level": "watch",
+      "suggestion": "路面湿润，预测路温将降至 0°C 或以下。建议提前核查。"
+    }
+  ],
+  "metrics": {
+    "road_count": 1,
+    "covered_count": 1,
+    "coverage": 1.0,
+    "complete_field_count": 2,
+    "required_field_count": 2,
+    "completeness": 1.0,
+    "counts": {
+      "low": 0,
+      "watch": 1,
+      "high": 0,
+      "unknown": 0
+    }
+  }
+}

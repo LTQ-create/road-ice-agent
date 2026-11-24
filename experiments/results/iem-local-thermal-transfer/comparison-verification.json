@@ -1,0 +1,11 @@
+{
+  "prior_scored_schedule_and_base_scores_reproduced": 486044,
+  "independent_indiana_stations": 11,
+  "local_upload_age_checked_between_seconds": [
+    5,
+    1800
+  ],
+  "michigan_holdout_verified_positive_windows": 1271,
+  "positive_windows_local_at_or_below_zero_fused_above_zero": 18,
+  "events_with_at_least_one_such_window": 13
+}

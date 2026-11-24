@@ -1,5 +1,5 @@
 {
-  "rule_version": "0.1.0",
+  "rule_version": "0.4.1",
   "as_of": "2026-01-15T22:05:00Z",
   "simulated": true,
   "risks": [
@@ -44,9 +44,21 @@
         "有效路温不高于 0°C，且有湿润证据，满足演示规则的结冰条件。"
       ],
       "suggestion": "优先核查该路段的实际路面状态，由道路管理人员决定后续措施。",
+      "surface_forecast": null,
+      "advance_check": false,
       "as_of": "2026-01-15T22:05:00Z",
-      "rule_version": "0.1.0",
+      "rule_version": "0.4.1",
       "simulated": true
+    }
+  ],
+  "inspection_queue": [
+    {
+      "road_id": "R01",
+      "kind": "verify_surface",
+      "priority": 0,
+      "priority_site": false,
+      "risk_level": "high",
+      "suggestion": "优先核查该路段的实际路面状态，由道路管理人员决定后续措施。"
     }
   ],
   "metrics": {

@@ -1,0 +1,59 @@
+{
+  "station": "RALI4",
+  "model_id": "iem-ice-warning-physical-context-v1",
+  "forecast_target": "Transition to station-reported ice/water mixture within 30 minutes",
+  "archive_status_code": "Ice Warning",
+  "simulated": true,
+  "forecasts": [
+    {
+      "issued_at": "2025-12-01T17:10:00+00:00",
+      "target_at": "2025-12-01T17:40:00+00:00",
+      "score": 0.10430543530820797,
+      "threshold": 0.12003620288826317,
+      "suggest_verification": false,
+      "base_scores": {
+        "fixed": 0.01287515336722661,
+        "mobile_temp": 0.00451140003627002,
+        "surface_status": 0.045964761724802544,
+        "both": 0.02391199474156318
+      },
+      "temperature_proxy_observed_at": "2025-12-01T17:00:00+00:00",
+      "surface_proxy_observed_at": "2025-12-01T17:05:00+00:00"
+    },
+    {
+      "issued_at": "2025-12-01T20:40:00+00:00",
+      "target_at": "2025-12-01T21:10:00+00:00",
+      "score": 0.136778136844721,
+      "threshold": 0.12003620288826317,
+      "suggest_verification": true,
+      "base_scores": {
+        "fixed": 0.0046049639871172995,
+        "mobile_temp": 0.002383194500033891,
+        "surface_status": 0.0072943434683394905,
+        "both": 0.004916149118649996
+      },
+      "temperature_proxy_observed_at": "2025-12-01T20:30:00+00:00",
+      "surface_proxy_observed_at": "2025-12-01T20:30:00+00:00"
+    }
+  ],
+  "audit": {
+    "source": "https://mesonet.agron.iastate.edu/RWIS/",
+    "archive_sha256": "3469c06349b3336b081b88f9fa45facb3563cc71f2c657a0e4eaab486e87db7d",
+    "fixed_donor_stations": [
+      "RAMI4",
+      "RGAI4",
+      "RAKI4",
+      "RTOI4"
+    ],
+    "base_training_windows": 673556,
+    "base_training_events": 1078,
+    "base_training_latest_verification": "2025-03-31T23:50:00+00:00",
+    "fit_cutoff": "2025-12-01T00:00:00+00:00",
+    "stack_training_latest_verification": "2024-03-31T23:55:00+00:00",
+    "threshold_latest_verification": "2025-03-31T23:50:00+00:00",
+    "threshold_quantile": 0.99,
+    "threshold_method": "Fixed from verified negatives in the prior winter",
+    "proxy_delay_seconds": 5.0,
+    "proxy_source": "Archived fixed RWIS readings stand in for mobile and camera reports"
+  }
+}

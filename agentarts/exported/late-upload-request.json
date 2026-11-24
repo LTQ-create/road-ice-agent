@@ -1,0 +1,5 @@
+{
+  "inputs": {
+    "snapshot": "{\"roads\": [{\"road_id\": \"R01\"}], \"observations\": [{\"id\": \"sample-mobile-01\", \"road_id\": \"R01\", \"observed_at\": \"2026-01-15T22:01:00Z\", \"observed_at_s\": 1768514460.0, \"surface_temperature_c\": 0.6, \"surface_wet\": true, \"source_kind\": \"mobile\", \"source_label\": \"模拟巡检车 M01\", \"simulated\": true, \"received_at\": \"2026-01-15T22:05:00Z\", \"received_at_s\": 1768514700.0}], \"as_of\": \"2026-01-15T22:05:00Z\", \"as_of_s\": 1768514700.0, \"surface_forecasts\": [{\"road_id\": \"R01\", \"issued_at\": \"2026-01-15T22:02:00Z\", \"issued_at_s\": 1768514520.0, \"target_at\": \"2026-01-15T22:32:00Z\", \"target_at_s\": 1768516320.0, \"surface_temperature_c\": -0.2, \"model_id\": \"模拟首次路温预报\", \"simulated\": true}]}"
+  }
+}

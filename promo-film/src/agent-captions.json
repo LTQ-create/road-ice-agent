@@ -1,0 +1,156 @@
+[
+  {
+    "text": "冻雨预警来了。",
+    "startMs": 450,
+    "endMs": 1778,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "气象预警圈出要关注的区域。",
+    "startMs": 2450,
+    "endMs": 4931,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "固定站观测各自的点位，巡查再到现场核实。",
+    "startMs": 5550,
+    "endMs": 9582,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "桥面和匝道都在反光，可干湿和路温可能不同。",
+    "startMs": 10200,
+    "endMs": 14371,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "预警覆盖两处，巡查总有个先后。哪一段先查？",
+    "startMs": 16120,
+    "endMs": 20741,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "这是路观冰哨智能体。",
+    "startMs": 22440,
+    "endMs": 24370,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "它从预警出发，找出需要优先核查的路段。",
+    "startMs": 25250,
+    "endMs": 28930,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "结合固定站和气象数据，它推算未来半小时的路温。",
+    "startMs": 29350,
+    "endMs": 33819,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "桥南预计接近冻结，还得补干湿和实测路温。",
+    "startMs": 34500,
+    "endMs": 38394,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "先看桥头的摄像头。桥面湿润。",
+    "startMs": 39300,
+    "endMs": 42640,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "带测温设备的公交正好过桥。系统发出采样请求。",
+    "startMs": 43200,
+    "endMs": 48160,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "公交照常跑，经过桥南时，回传了零下一度。",
+    "startMs": 48240,
+    "endMs": 52178,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "系统核对路段、方向、时间和报文质量。",
+    "startMs": 53300,
+    "endMs": 56858,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "两条证据对上了，桥南优先核查。",
+    "startMs": 57700,
+    "endMs": 60813,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "匝道只有车辆经过记录，继续待核。",
+    "startMs": 60900,
+    "endMs": 63940,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "位置、湿润截图和实测路温，一起写进工单草稿。",
+    "startMs": 64400,
+    "endMs": 68717,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "值班员查看依据，确认派工。",
+    "startMs": 70150,
+    "endMs": 72717,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "现场核查发现薄冰，照片随结果一起回填。",
+    "startMs": 75320,
+    "endMs": 79429,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "现场结果回到这张工单。",
+    "startMs": 79850,
+    "endMs": 82066,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "这就是路观冰哨。",
+    "startMs": 83190,
+    "endMs": 84715,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "每次核查，都有依据和回执。",
+    "startMs": 85540,
+    "endMs": 88153,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "感谢聆听。",
+    "startMs": 88460,
+    "endMs": 89510,
+    "timestampMs": null,
+    "confidence": null
+  }
+]

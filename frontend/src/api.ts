@@ -1,4 +1,4 @@
-import type { EvaluateInput, Run, Scenario } from './types';
+import type { EvaluateInput, ReceiptInput, Run, Scenario } from './types';
 
 async function request<T>(path: string, body?: unknown): Promise<T> {
   const response = await fetch(path, body === undefined ? undefined : {
@@ -15,4 +15,10 @@ export const api = {
   scenarios: () => request<{ scenarios: Scenario[] }>('/api/scenarios'),
   create: (id: string) => request<Run>(`/api/scenarios/${encodeURIComponent(id)}/runs`, {}),
   evaluate: (id: string, input: EvaluateInput) => request<Run>(`/api/runs/${encodeURIComponent(id)}/evaluate`, input),
+  recordReceipt: (id: string, caseId: string, input: ReceiptInput) =>
+    request<Run>(`/api/runs/${encodeURIComponent(id)}/inspections/${encodeURIComponent(caseId)}/receipt`, input),
+  createControlInspection: (id: string, roadId: string, evaluationId: string) =>
+    request<Run>(`/api/runs/${encodeURIComponent(id)}/inspections/control`, {
+      road_id: roadId, evaluation_id: evaluationId,
+    }),
 };

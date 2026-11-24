@@ -18,7 +18,7 @@
 2. 在 AgentArts 创建工作流，开始节点新增必填 **String** 参数 `snapshot`。
 3. 新增 Python 代码节点，命名 `risk_node`：输入 `snapshot` 引用开始节点；使用 `exported/risk_node.py`。若编辑器提供带类型的 `main` 签名，保留平台签名并粘贴导出函数体。输出 `result` 为 Object，`result_json` 为 String。
 4. 新增大模型节点：选定已开通且可 API 调用的模型，将 `exported/llm-prompt.txt` 的占位符通过平台变量选择器绑定为 `risk_node.result_json`。输出最大 400 Token；模型支持时 temperature 设为 0。不得将模型文本作为风险结果。
-5. 新增 Python 代码节点，使用 `exported/end_node.py`。输入 `result_json` 引用规则节点，`explanation` 引用大模型最终文本；`workflow_version` 固定为实际发布版本，例如 `road-ice-demo-0.1.0`；`model_id` 固定为实际选用的模型 ID。输出 `output_json` 为 String。
+5. 新增 Python 代码节点，使用 `exported/end_node.py`。输入 `result_json` 引用规则节点，`explanation` 引用大模型最终文本。`workflow_version` 固定为实际发布版本，例如 `road-ice-demo-0.4.1`。`model_id` 固定为实际选用的模型 ID。输出 `output_json` 为 String。
 6. 结束节点原样输出 `output_json`，不要加入开场白或 Markdown 围栏。先用 `exported/sample-request.json` 中的 `snapshot` 调试，核对 `sample-expected-result.json`。
 7. 提交版本并发布为 API，使用 API Key 认证。复制控制台实际显示的调用地址，不从地域名称猜测 URL。
 
@@ -29,7 +29,7 @@
 ```dotenv
 AGENTARTS_INVOKE_URL=https://实际控制台提供的调用地址
 AGENTARTS_API_KEY=只填写密钥本身，不加Bearer前缀
-AGENTARTS_WORKFLOW_VERSION=road-ice-demo-0.1.0
+AGENTARTS_WORKFLOW_VERSION=road-ice-demo-0.4.1
 AGENTARTS_MODEL_ID=实际选用的模型ID
 AGENTARTS_TIMEOUT_SECONDS=30
 ```
@@ -42,7 +42,7 @@ AGENTARTS_TIMEOUT_SECONDS=30
 
 ```json
 {
-  "result": {"rule_version": "0.1.0", "as_of": "...", "simulated": true, "risks": [], "metrics": {}},
+  "result": {"rule_version": "0.4.1", "as_of": "...", "simulated": true, "risks": [], "inspection_queue": [], "metrics": {}},
   "explanation": "依据结构化结果生成的中文核查建议",
   "workflow_version": "实际工作流版本",
   "model_id": "实际选用的模型ID"
@@ -53,6 +53,6 @@ AGENTARTS_TIMEOUT_SECONDS=30
 
 ## 正式验证
 
-执行 `.\.venv\Scripts\python.exe scripts\verify_agentarts.py`，实际调用低风险、关注、高风险、无法判断四类输入。全部真实调用与本地结果一致才通过；证据保存在 `artifacts/cloud-verification.json`，不保存密钥或调用 URL。自动化测试里的 MockTransport 仅验证适配器，不能代替本项。
+执行 `.\.venv\Scripts\python.exe scripts\verify_agentarts.py`，验收低风险、关注、高风险、无法判断、预测触发提前核查和迟到路温使旧预报退出核查清单六类输入。在控制台也可用 `exported/forecast-request.json` 和 `exported/late-upload-request.json` 分别试运行。全部真实调用与本地结果一致才通过。证据保存在 `artifacts/cloud-verification.json`，其中不保存密钥或调用 URL。
 
 代码节点与模型运行于华为云。当前上传内容均为模拟数据；未来企业数据进入云端前，需先明确可用字段、用途、存放位置与许可。当前架构不构成“数据不出域”或可信数据空间实现。

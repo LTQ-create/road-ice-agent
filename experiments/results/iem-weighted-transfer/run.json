@@ -1,0 +1,39 @@
+{
+  "source_experiment": "artifacts\\iem-local-thermal-transfer",
+  "inputs_sha256": {
+    "predictions.csv.gz": "4095cddd30cac844b40fc2590ff6ef97fd1cfdb6b01fe245905f6d85ecbb6d0a",
+    "transfer-predictions.csv.gz": "34e4a083e0f89b65848be425cf5a49d081f0e640612f4e39fc744e4ca246d3d9",
+    "transfer-metrics.csv": "3d4f0a530e0acff6a3077506de4b32b041fe5e8610910b5a2417c9561820b29e"
+  },
+  "method": "Importance-weighted conformal calibration after Tibshirani, Barber, Candes & Ramdas (2019, arXiv:1904.06019): calibration scores are reweighted by the estimated likelihood ratio between Indiana and Michigan covariates, so thresholds track the target score distribution. The ratio is fitted by a domain classifier on unlabeled covariates of both networks; Indiana labels never enter the ratio, the thresholds or the tail-rate tuning, only the final evaluation.",
+  "weight_clip_quantile": 0.99,
+  "weight_cap": 3.9554850805609334,
+  "effective_sample_size": 72011.7886181434,
+  "calibration_scores": 284555,
+  "settings": {
+    "fixed": {
+      "target_tasks": 150,
+      "equal_tasks_tail_rate": 0.5
+    },
+    "both": {
+      "target_tasks": 355,
+      "equal_tasks_tail_rate": 1.047682762145996e-05
+    },
+    "physical_boosted": {
+      "target_tasks": 244,
+      "equal_tasks_tail_rate": 0.5
+    },
+    "local_thermal": {
+      "target_tasks": 238,
+      "equal_tasks_tail_rate": 0.5
+    }
+  },
+  "caveat": "Validity assumes the score shift is covariate-driven; label-conditional or concept shift between networks is not corrected. Weights are clipped, which trades a small coverage bias for variance (see e.g. the clipping analyses in the weighted-conformal literature).",
+  "question": "Does target-law recalibration recover any of the 14 verifiable Indiana events?",
+  "answer": {
+    "verdict": "weighted recalibration rejected: the premise (score shift is covariate-driven) is violated on this transfer",
+    "evidence": "All 14 verifiable Indiana events score ~0 under every model (max 0.0000-0.0062, median ~0.0001). Indiana test score tails collapse 6-30x versus Michigan calibration (local_thermal p99.9: 0.065 vs 0.390; both p99.9: 0.020 vs 0.108). Indiana AP is 0.0006-0.0019 versus 0.0431 on Michigan. Threshold recalibration - static, pooled, causal, ACI or importance-weighted - cannot recover events the score itself assigns zero mass to.",
+    "classification": "concept/label-conditional shift between networks; not a covariate-shift problem",
+    "implication": "Cross-network zero-shot transfer of the learned ice warning is not viable; keep Indiana as a negative control. The defensible claim is within-network performance (Michigan ACI policy), and the product story should continue to rely on local calibration/rolling updates rather than a universally transferable model."
+  }
+}

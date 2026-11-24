@@ -3,6 +3,7 @@ export type SourceKind = 'fixed' | 'mobile' | 'manual';
 export interface ObservationInput {
   road_id: string;
   observed_at: string;
+  received_at?: string;
   surface_temperature_c?: number | null;
   surface_wet?: boolean | null;
   source_kind: SourceKind;
@@ -10,12 +11,21 @@ export interface ObservationInput {
   simulated?: true;
 }
 export interface Weather { air_temperature_c: number; precipitation_mm_h: number; simulated?: true }
+export interface SurfaceForecast {
+  road_id: string;
+  issued_at: string;
+  target_at: string;
+  surface_temperature_c: number;
+  model_id: string;
+  simulated?: true;
+}
 export interface Step {
   title: string;
   description: string;
   as_of: string;
   weather: Weather;
   observations: ObservationInput[];
+  surface_forecasts?: SurfaceForecast[];
   mobile_position_index: number;
 }
 export interface Scenario {
@@ -31,6 +41,7 @@ export interface EvidenceSource {
   source_kind: SourceKind;
   source_label: string;
   observed_at: string;
+  received_at?: string;
   age_seconds: number;
   simulated: boolean;
   value: number | boolean;
@@ -48,9 +59,30 @@ export interface Risk {
   data_issues: { field: string; kind: string }[];
   reasons: string[];
   suggestion: string;
+  surface_forecast?: SurfaceForecast | null;
+  advance_check?: boolean;
   as_of: string;
   rule_version: string;
   simulated: boolean;
+}
+export interface InspectionTask {
+  road_id: string;
+  kind: 'verify_surface' | 'collect_evidence' | 'monitor_trend' | 'check_before_freezing' | 'control_check';
+  priority_site: boolean;
+  risk_level: RiskLevel;
+  suggestion: string;
+}
+export type InspectionFinding = 'ice_present' | 'no_ice_found' | 'inconclusive';
+export interface ReceiptInput {
+  finding: InspectionFinding;
+  notes: string;
+}
+export interface InspectionCase {
+  case_id: string;
+  evaluation_id: string;
+  issued_at: string;
+  task: InspectionTask;
+  receipt: (ReceiptInput & { inspected_at: string; recorded_at: string }) | null;
 }
 export interface Metrics {
   road_count: number;
@@ -108,14 +140,17 @@ export interface Run {
   roads: RoadNetwork;
   mobile_position_index: number;
   observations: ObservationInput[];
-  assessment: { rule_version: string; as_of: string; risks: Risk[]; metrics: Metrics };
+  assessment: { rule_version: string; as_of: string; risks: Risk[]; metrics: Metrics; inspection_queue?: InspectionTask[] };
   evaluation: { evaluation_id: string; generated_at: string; explanation: string; execution: Execution };
   history: { evaluation_id: string; as_of: string; risk_levels: Record<string, RiskLevel>; metrics: Metrics; execution_mode: string }[];
   events: RiskEvent[];
+  inspection_cases?: Record<string, InspectionCase>;
+  active_inspections?: Record<string, string>;
 }
 export interface EvaluateInput {
   as_of: string;
   observations?: ObservationInput[];
+  surface_forecasts?: SurfaceForecast[];
   weather?: Weather;
   step_index?: number;
   mobile_position_index?: number;

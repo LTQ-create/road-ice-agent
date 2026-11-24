@@ -2,8 +2,8 @@
   "format": "road-ice-agent-node-blueprint-v1",
   "notice": "节点配置说明，不是官方可导入DSL；实际发布需在有权限的AgentArts控制台完成。",
   "deployment_status": "not_deployed",
-  "workflow_version": "road-ice-demo-0.1.0",
-  "rule_version": "0.1.0",
+  "workflow_version": "road-ice-demo-0.4.1",
+  "rule_version": "0.4.1",
   "nodes": [
     {
       "id": "start",
@@ -46,7 +46,7 @@
       "inputs": {
         "result_json": "risk_node.result_json",
         "explanation": "explanation.text",
-        "workflow_version": "road-ice-demo-0.1.0",
+        "workflow_version": "road-ice-demo-0.4.1",
         "model_id": "填入实际模型ID"
       },
       "outputs": {

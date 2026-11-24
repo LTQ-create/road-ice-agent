@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "@remotion/media": "4.0.545",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@ffprobe-installer/ffprobe": "2.1.2"
+  },
+  "name": "road-ice-promo-film",
+  "scripts": {
+    "studio": "remotion studio src/film.jsx --disable-telemetry",
+    "preview": "remotion studio src/film.jsx --no-open --disable-telemetry"
+  }
+}

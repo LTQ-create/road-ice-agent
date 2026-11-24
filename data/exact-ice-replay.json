@@ -1,0 +1,44 @@
+{
+  "case": {
+    "source": "https://mesonet.agron.iastate.edu/request/rwis/fe.phtml?network=MI_RWIS",
+    "station": "MC001",
+    "target_status": "Ice",
+    "prediction_time_utc": "2026-02-15T22:13:05Z",
+    "prediction_expires_utc": "2026-02-15T22:43:05Z",
+    "score": 0.2151836028938414,
+    "cutoff": 0.1577282151059814,
+    "recommendation": "现场核查该测站代表路段",
+    "retrospective_outcome": {
+      "reported_at_utc": "2026-02-15T22:41:00Z",
+      "lead_minutes": 27.916666666666668
+    },
+    "verified": {
+      "future_scores_do_not_move_earlier_threshold": true,
+      "calibration_results_match_next_winter_replay": true,
+      "unknown_outcomes_are_included_in_workload": true,
+      "simulated_mobile_and_camera": true
+    }
+  },
+  "comparison": [
+    {
+      "model": "both",
+      "tasks": 821,
+      "events_hit": 24,
+      "false_verified_tasks": 404,
+      "unverified_tasks": 393,
+      "median_lead_minutes": 8.416666666666666,
+      "next_winter_events_hit": 0
+    },
+    {
+      "model": "physical_boosted",
+      "tasks": 585,
+      "events_hit": 23,
+      "false_verified_tasks": 269,
+      "unverified_tasks": 293,
+      "median_lead_minutes": 15.916666666666666,
+      "next_winter_events_hit": 0
+    }
+  ],
+  "events": 469,
+  "next_winter_events": 2
+}

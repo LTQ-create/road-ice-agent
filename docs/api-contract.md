@@ -5,9 +5,10 @@
 | 接口 | 行为 |
 |---|---|
 | GET `/api/health` | 当前进程的启动、云配置及最近调用状态；不返回凭证或调用 URL |
-| GET `/api/scenarios` | 四个场景、固定时刻、步骤及模拟输入 |
+| GET `/api/workflow` | 只读返回 AgentArts 导出蓝图与运行时 5 节点拓扑及 `deployment_status`（`not_deployed` / `configured`） |
+| GET `/api/scenarios` | 五个场景（A–E）、固定时刻、步骤及模拟输入 |
 | POST `/api/scenarios/{id}/runs` | 创建新运行并完成首次评估，201；重置使用同接口，旧运行保留 |
-| GET `/api/runs/{run_id}` | 完整运行：路网、观测、当前评估、事件、历史、执行模式 |
+| GET `/api/runs/{run_id}` | 完整运行：路网、观测、当前评估（含 `workflow_trace`）、`workflow_runs`、事件、历史、执行模式 |
 | POST `/api/runs/{run_id}/evaluate` | 合并新观测、评估并原子保存整个状态快照，200 |
 | POST `/api/runs/{run_id}/inspections/{case_id}/receipt` | 将模拟现场结果绑定到核查任务，200 |
 | POST `/api/runs/{run_id}/inspections/control` | 用 `road_id` 和当前 `evaluation_id` 登记低风险对照核查，200 |

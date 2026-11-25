@@ -1,22 +1,28 @@
 # 路观冰哨 AgentArts 验证与录屏
 
-使用本目录的模拟输入验证工作流 0.4.0。补测前、补测后、预测核查和迟到上传样例均可直接传给导出的 Python 节点。云端执行记录与发布信息等待实际运行后填写。
+使用本仓库 `agentarts/exported/` 下的模拟输入验证工作流 **0.4.1**（含 30 分钟单路段现场冷却）。标准样例、预测核查样例和迟到上传样例均可直接传给导出的 Python 节点。当前华为云 AgentArts 账号公测仍在审批中（`deployment_status: not_deployed`），云端执行记录与发布信息等待实际部署运行后填写。
 
 ## 搭建与验收
 
-1. 在 AgentArts 新建工作流，按 `AgentArts/workflow-blueprint.json` 手工搭建节点。开始节点新增必填 String 参数 `snapshot`。
-2. 规则代码节点粘贴 `risk_node.py`，输出 Object 类型的 `result` 和 String 类型的 `result_json`。模型节点绑定 `result_json`，提示词用 `llm-prompt.txt`，选择具备发布版 API 调用权限的模型。
-3. 输出代码节点粘贴 `end_node.py`，绑定 `result_json` 和模型输出 `explanation`，填写实际工作流版本和模型 ID。结束节点原样输出 `output_json`。
-4. 在控制台用补测前、补测后和 `AgentArts/forecast-request.json` 试运行。输入框填 JSON 里的 `inputs.snapshot` 字符串值。可在本目录用 PowerShell 复制该值。
+1. 在 AgentArts 新建工作流，按 `agentarts/exported/workflow-blueprint.json` 手工搭建节点。开始节点新增必填 String 参数 `snapshot`。
+2. 规则代码节点粘贴 `agentarts/exported/risk_node.py`（由 `scripts/export_agentarts.py` 从 `backend/app/risk_engine.py` 导出，禁止手改），输出 Object 类型的 `result` 和 String 类型的 `result_json`。模型节点绑定 `result_json`，提示词用 `agentarts/exported/llm-prompt.txt`，选择具备发布版 API 调用权限的模型。
+3. 输出代码节点粘贴 `agentarts/exported/end_node.py`，绑定 `result_json` 和模型输出 `explanation`，填写实际工作流版本（如 `road-ice-demo-0.4.1`）和模型 ID。结束节点原样输出 `output_json`。
+4. 在控制台用 `agentarts/exported/sample-request.json`（及去掉 R01 路温字段的补测前对照输入）、`agentarts/exported/forecast-request.json` 与 `agentarts/exported/late-upload-request.json` 试运行。输入框填 JSON 里的 `inputs.snapshot` 字符串值。可在仓库根目录复制该值：
 
 ```powershell
-(Get-Content -Raw -Encoding utf8 './AgentArts/补测前.json' | ConvertFrom-Json).inputs.snapshot | Set-Clipboard
+# Windows PowerShell
+(Get-Content -Raw -Encoding utf8 './agentarts/exported/sample-request.json' | ConvertFrom-Json).inputs.snapshot | Set-Clipboard
 ```
 
-5. 补测前应返回 R01 待核（unknown）、R02 待核（unknown）。补测后应返回 R01 高风险（high）、R02 待核（unknown）。补测后唯一新增字段是 R01 的 −1°C 路表温度。
-6. 预测样例的当前实测风险为关注，清单首项应为 `check_before_freezing`。输出中的 `surface_forecast` 应保留预测目标时刻及模型标识。
-   `AgentArts/late-upload-request.json` 的路温在发报后才送达。当前实测风险为关注，清单首项应为 `monitor_trend`，输出应包含该观测的接收时刻。
-7. 提交版本并发布，用控制台给出的发布版调用示例复核，保存版本、执行时间、节点结果和返回值。截屏及录屏时隐藏认证信息。如果只完成试运行，在材料中标明试运行。
+```bash
+# macOS
+python3 -c "import json; print(json.load(open('agentarts/exported/sample-request.json'))['inputs']['snapshot'])" | pbcopy
+```
+
+5. 补测前对照（R01 仅有湿润记录、缺路温）应返回 R01 待核（`unknown`）、R02 待核（`unknown`）。补测后（`sample-request.json`，为 R01 补充 −1°C 路表温度）应返回 R01 高风险（`high`）、R02 待核（`unknown`），对照 `agentarts/exported/sample-expected-result.json`。
+6. 预测样例（`agentarts/exported/forecast-request.json`）的当前实测风险为关注，清单首项应为 `check_before_freezing`，输出中的 `surface_forecast` 应保留预测目标时刻及模型标识（对照 `forecast-expected-result.json`）。
+   迟到上传样例（`agentarts/exported/late-upload-request.json`）的路温在发报后才送达，当前实测风险为关注，清单首项应为 `monitor_trend`，输出应包含该观测的接收时刻（对照 `late-upload-expected-result.json`）。
+7. 提交版本并发布，用控制台给出的发布版调用示例复核，并在本机配置 `.env` 后运行 `python scripts/verify_agentarts.py`（全量通过并将证据写入 `artifacts/cloud-verification.json` 才记为云端验收通过；返回 `blocked` 不得计为通过）。截屏及录屏时隐藏认证信息。如果只完成试运行，在材料中标明试运行。
 
 [华为云发布并部署工作流](https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0053.html)  
 [华为云通过 API 调用工作流](https://support.huaweicloud.com/lowcode-agentarts/agentarts_05_0055.html)

@@ -1,0 +1,39 @@
+{
+  "inputs_sha256": {
+    "artifacts/iem-local-thermal-transfer/predictions.csv.gz": "4095cddd30cac844b40fc2590ff6ef97fd1cfdb6b01fe245905f6d85ecbb6d0a",
+    "data/replay/manifest.json": "7253fd4e9b8be0747b057256ade06fa007864070af540079562f4eec5b5df92d",
+    "data/replay/ledger-mi.csv.gz": "42159b7c83f2a14c4091592448cb6561e9c5fc3e4b2569647e617af16b6e3403"
+  },
+  "output_sha256_lf": {
+    "tie-order-metrics.csv": "68f35e7e3b7f082863234349468e065d48a6cad330192393d2420b5630d369b9"
+  },
+  "versions": {
+    "pandas": "3.0.2",
+    "numpy": "2.4.4"
+  },
+  "model": "local_thermal",
+  "parameters": {
+    "label": "\u5728\u7ebf\u901f\u7387\u63a7\u5236\uff08ACI\uff09",
+    "theta_start": 0.1752920988658114,
+    "gamma": 0.01,
+    "target_alert_rate": 0.008536135369260775,
+    "cooldown_minutes": 30,
+    "rule": "theta <- clip(theta + gamma * ((score > theta) - target_alert_rate), 0, 1) after every issuance; the per-issuance theta is stored in the ledger."
+  },
+  "holdout": {
+    "start_utc": "2026-02-15",
+    "end_utc": "2026-04-01"
+  },
+  "rows": 201489,
+  "events": 469,
+  "rows_in_same_time_groups": 200571,
+  "ledger_score_and_theta_decimals": 6,
+  "variants": {
+    "legacy_frame": "Pass the original frame to aci_thresholds, which quicksorts by issued_at once.",
+    "issued_at_presort": "Quicksort by issued_at before passing to the legacy helper, which sorts again.",
+    "issued_at_station": "Sort by issued_at then station, step once in that order without a second sort.",
+    "issued_at_stable": "Stable sort by issued_at against the source frame, then step once in that order.",
+    "frozen_theta": "Use the ledger's per-issuance theta with no recursion.",
+    "frozen_theta_shuffled": "Shuffle complete ledger rows with seed 17 and use stored theta."
+  }
+}

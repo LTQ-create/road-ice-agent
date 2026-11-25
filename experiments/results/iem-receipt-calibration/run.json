@@ -1,0 +1,88 @@
+{
+  "inputs_sha256": {
+    "artifacts/iem-receipt-calibration-scores/transfer-predictions.csv.gz": "01da13f10a2373a2e60ecf399b29a41a60c49e47fc8f710910784e4df27728ca",
+    "artifacts/iem-receipt-calibration-scores/run.json": "7a5d86c79d03cd69a07734418452758da268163ebba4ec4b78a447a9087c9e6f",
+    "data/replay/manifest.json": "7253fd4e9b8be0747b057256ade06fa007864070af540079562f4eec5b5df92d"
+  },
+  "output_sha256_lf": {
+    "cold-start-metrics.csv": "a28a70dacef2c40ea88649497fb556498287a2e8a90e7ea415bc3e98ee0ae0ba",
+    "holdout-event-scores.csv": "b43b62772c848a300a34d8dad184a5bfd0d375308b1be89cc4fb236414325c1c"
+  },
+  "versions": {
+    "pandas": "3.0.2",
+    "numpy": "2.4.4"
+  },
+  "model": "local_thermal",
+  "network": "Indiana RWIS, scored by frozen Michigan models",
+  "source_lineage": {
+    "external_archive_sha256": "b5ef214ac841e88a7c6f00756182ac8ce76eefdf3e36358157764706f077b2c8",
+    "michigan_archives_sha256": {
+      "iem-mi-exact-ice-dev.csv": "a5b1c6b321fa8d257c407c7c9a8b9207a7249d0a9bc50f488ed58d71460ba038",
+      "iem-mi-exact-ice-holdout.csv": "47ae3e6334bb0715fbe64be59936f30410c2369bd5d5d27f9647f478dcbc8dae"
+    },
+    "cohort_frozen_at_utc": "2026-01-16T00:00:00",
+    "cohort_stations": 25,
+    "latest_michigan_model_training_verification_utc": "2026-01-15T23:59:05"
+  },
+  "label_origin": "Public archive proxy T+30 window outcomes, no field inspection receipts",
+  "windows_utc": {
+    "collection_start": "2026-01-16T00:00:00",
+    "holdout_start": "2026-02-15T00:00:00",
+    "holdout_end_exclusive": "2026-04-01T00:00:00"
+  },
+  "parameters": {
+    "window_days": [
+      1,
+      3,
+      7,
+      14,
+      30
+    ],
+    "receipt_caps": [
+      25,
+      50,
+      100,
+      250,
+      500,
+      null
+    ],
+    "minimum_negatives": 25,
+    "negative_quantile": 0.99,
+    "balanced_candidate_negative_quantiles": [
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "cooldown_minutes": 30.0,
+    "michigan_cutoff": 0.1752920988658114,
+    "warmup_alert_cutoff": 0.5
+  },
+  "series": {
+    "alert_only": "Collect only alerts above the prespecified 0.5 cutoff after station cooldown. The Michigan comparison cutoff is available only from holdout start and does not select checks.",
+    "control_6h": "Take the first scored issuance per station per UTC six-hour bin, then apply cooldown.",
+    "control_30min": "Take the earliest scored issuance whenever the station cooldown permits."
+  },
+  "policies": {
+    "michigan_frozen": "Strict score > Michigan seed cutoff, no Indiana receipts.",
+    "negative_q99": "Higher-interpolated 0.99 quantile of verified negatives, with seed fallback.",
+    "balanced": "Choose the negative-quantile candidate maximizing sensitivity minus false-positive rate; one earliest available positive per onset; ties choose the higher cutoff. Use seed if no positive event or too few negatives. This policy does not enforce a workload cap.",
+    "oracle_static_workload_bound": "Diagnostic only. Use the next float below the largest holdout positive score to bound minimum tasks for any constant cutoff that hits."
+  },
+  "causality": "Freeze station cohort and source models before collection. Uses the upstream scoring pipeline's backward-only observation joins. Collect only before holdout, with the last possible check at least 30 minutes before it. Fit on receipt prefixes sorted by availability, station and issuance, at the earlier of the deadline or the cap-th receipt. Only verified labels available by fit_at enter a fit. Freeze cutoffs through holdout. Holdout outcomes are evaluation-only except in the oracle diagnostic.",
+  "collection_population": {
+    "issuances": 66884,
+    "stations": 10,
+    "archive_positive_events": 140
+  },
+  "holdout": {
+    "issuances": 87762,
+    "stations": 9,
+    "events": 14,
+    "verified_positive_windows": 72,
+    "verified_negative_windows": 78626,
+    "unverified_windows": 9064
+  },
+  "limits": "One external network and one seasonal split. Receipt caps and schedules are sensitivity scenarios. An observed minimum is not an identified sample requirement. Archive outcome availability does not model field crews, readiness, adjudication delay or selection bias."
+}

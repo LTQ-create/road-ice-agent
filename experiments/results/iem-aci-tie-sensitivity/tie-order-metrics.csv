@@ -1,0 +1,7 @@
+variant,tasks,events_hit,false_verified_tasks,unverified_tasks
+legacy_frame,955,36,407,512
+issued_at_presort,958,37,405,516
+issued_at_station,954,38,403,513
+issued_at_stable,951,38,401,512
+frozen_theta,955,36,407,512
+frozen_theta_shuffled,955,36,407,512

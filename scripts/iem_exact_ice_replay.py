@@ -253,6 +253,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, action="append", required=True)
     parser.add_argument("--transfer-archive", type=Path, help="Indiana archive for an external-network holdout")
+    parser.add_argument("--transfer-cohort-as-of", type=pd.Timestamp,
+                        help="Freeze transfer sites using observations strictly before this UTC time")
     parser.add_argument("--calibration-start", default="2026-01-16")
     parser.add_argument("--calibration-end", help="UTC calibration cutoff; defaults to test start")
     parser.add_argument("--test-start", default="2026-02-15")
@@ -263,6 +265,8 @@ def main():
     calibration_end = pd.Timestamp(args.calibration_end) if args.calibration_end else test_start
     if not calibration_start < calibration_end <= test_start < test_end:
         raise ValueError("The calibration and test periods must be ordered")
+    if args.transfer_cohort_as_of is not None and args.transfer_cohort_as_of > test_start:
+        parser.error("Transfer cohort must be frozen no later than the test start")
 
     raw = read_archive(args.archive)
     raw = raw.loc[raw.obtime.lt(test_end)]
@@ -279,7 +283,8 @@ def main():
     transfer_locations = {}
     if args.transfer_archive:
         external = read_archive([args.transfer_archive])
-        transfer_locations = choose_sites(external.loc[external.obtime.lt(test_start)])
+        cohort_as_of = args.transfer_cohort_as_of or test_start
+        transfer_locations = choose_sites(external.loc[external.obtime.lt(cohort_as_of)])
         transfer_traces = {
             site: trace.reset_index(drop=True) for site, trace in
             external.loc[external.station.isin(transfer_locations) & external.obtime.lt(test_end)].groupby("station")
@@ -360,6 +365,10 @@ def main():
             "fold_assignment": "Interleave Indiana sites by latitude and longitude across the four Michigan fits.",
             "rolling": "Earlier Indiana scores adapt each station's threshold with the frozen Michigan quantile.",
         }
+        if args.transfer_cohort_as_of is not None:
+            summary["external_holdout"]["cohort_frozen_at_utc"] = cohort_as_of.isoformat()
+            summary["external_holdout"]["predictions_sha256"] = hashlib.sha256(
+                (args.output / "transfer-predictions.csv.gz").read_bytes()).hexdigest()
         print("Indiana transfer", flush=True)
         print(transfer_metrics.round(5).to_string(index=False), flush=True)
     (args.output / "run.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

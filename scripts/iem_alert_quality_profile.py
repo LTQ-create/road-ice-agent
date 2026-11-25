@@ -322,6 +322,14 @@ def main():
 
     predictions = args.experiment / "predictions.csv.gz"
     transfer_path = args.experiment / "transfer-predictions.csv.gz"
+    # The per-issuance scores are tens of MB and stay out of Git on purpose. Fail
+    # loudly rather than silently producing a smaller, wrong profile.
+    for required in (predictions, transfer_path):
+        if not required.exists():
+            raise SystemExit(
+                f"Missing {required}. This profile replays the parent experiment's frozen "
+                "per-issuance scores, which are distributed outside Git; see "
+                "experiments/README.md for how to regenerate artifacts/iem-local-thermal-transfer/.")
     rows = pd.read_csv(predictions, parse_dates=["issued_at", "label_available_at", "first_ice_at"])
     transfer_rows = pd.read_csv(transfer_path,
                                 parse_dates=["issued_at", "label_available_at", "first_ice_at"])

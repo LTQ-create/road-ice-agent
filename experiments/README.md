@@ -169,6 +169,11 @@ python scripts/<experiment>.py
 2. **6.4% 上限**：469 个事件中，只有 30 个（6.4%）在结冰前 30 分钟内的最高分越过静态阈值。
 3. **印第安纳 0 命中**：跨网络零样本迁移不可行，必须在目标路网本地校准。
 
+**复现前提**：本画像读取父实验冻结的逐次分数
+（`artifacts/iem-local-thermal-transfer/predictions.csv.gz` 与 `transfer-predictions.csv.gz`，
+共约 43 MB，按约定不进 Git）。缺少这两个文件时脚本会直接报错并指明路径，
+不会退化成只读汇总表——那会算出没有依据的数字。
+
 ### 5. 加权 conformal 迁移 `results/iem-weighted-transfer/`
 
 | 文件 | 内容 |

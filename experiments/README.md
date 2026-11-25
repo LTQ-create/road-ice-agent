@@ -141,6 +141,34 @@ python scripts/<experiment>.py
 
 γ 敏感度：γ ∈ [0.01, 0.5] 全部落在 30–37 次命中，不是单一调参值的产物。
 
+> **重要更正（2026-11-25）**：27→36 的增益**不应**解释为自适应机制更优。
+> 把**静态阈值**放宽到同样 955 次任务量，命中即达 **35**；
+> ACI 相对同工作量静态的净增量**只有 1 个事件**。
+> 9 个净增量中 8 个来自任务量增加。详见
+> [`results/iem-alert-quality-profile/`](results/iem-alert-quality-profile/)
+> 与 [告警质量画像](../docs/alert-quality-profile.md)。
+
+### 4b. 告警质量画像 `results/iem-alert-quality-profile/`
+
+在 27/36 这类"命中数"之外，补齐检出率分母、未核实任务、提前量分布与能力上限。
+
+| 文件 | 内容 |
+|---|---|
+| `alert-quality.csv` | 6 策略 × 4 模型 × 2 留出集的检出率、精度、误报、未核实、提前量分位 |
+| `lead-time-histogram.csv` | 提前量分箱分布 |
+| `event-coverage.csv` | 469 个事件逐个：哪些策略命中、最佳提前量 |
+| `event-reachability.csv` | 469 个事件逐个：结冰前 30 分钟窗口内的最高分 |
+| `workload-detection-curve.csv` | 静态阈值 8 档分位的工作量-检出前沿 |
+| `aci-gamma-sensitivity.csv` | ACI 在 7 档 γ 下的任务量/命中/精度 |
+| `run.json` | 输入 sha256、策略参数、144 单元核对结果、可达上限、自助法区间 |
+
+**三个必须知道的事实**：
+
+1. **精度调不动**：静态阈值从 90 分位收紧到 99.5 分位，精度仅 2.77%→3.92%，
+   而命中从 194 掉到 20。
+2. **6.4% 上限**：469 个事件中，只有 30 个（6.4%）在结冰前 30 分钟内的最高分越过静态阈值。
+3. **印第安纳 0 命中**：跨网络零样本迁移不可行，必须在目标路网本地校准。
+
 ### 5. 加权 conformal 迁移 `results/iem-weighted-transfer/`
 
 | 文件 | 内容 |

@@ -1,0 +1,241 @@
+{
+  "source_experiment": "artifacts/iem-local-thermal-transfer",
+  "inputs_sha256": {
+    "predictions.csv.gz": "4095cddd30cac844b40fc2590ff6ef97fd1cfdb6b01fe245905f6d85ecbb6d0a",
+    "transfer-predictions.csv.gz": "34e4a083e0f89b65848be425cf5a49d081f0e640612f4e39fc744e4ca246d3d9"
+  },
+  "evidence_sha256": {
+    "iem-causal-budget-policy/policy-metrics.csv": "b14d532f8f56d869bea46407224ac43133000a0208b2188dd3ea1a203807ef27",
+    "iem-causal-budget-policy/run.json": "0dd8f1137dcaf3d3f1de3a6b5b19406e33619bfba0ca2b6043b66c50e7001207",
+    "iem-online-threshold/policy-metrics.csv": "78f28054169541d51455869ff32a2a61cd09771a617266e2ad77fd13fc8f0768",
+    "iem-online-threshold/run.json": "96c057ff982ec137a29abd317709055b30455697c2b71cc6d54db75d525b6571",
+    "iem-local-thermal-transfer/metrics.csv": "8394d3a10894789e39da5914c3becf6f1cd0e878eca238a598283c9e61f2bb44",
+    "iem-local-thermal-transfer/rolling-metrics.csv": "36d9a3457dd028ae16cf6d39801159115ea440fc7a47356a4b0d4c5a975e538b",
+    "iem-local-thermal-transfer/run.json": "1de30f8058d44d1d4cc0e591f65f7863a66e3a48fe7213407d9beb598433c6ce"
+  },
+  "windows": {
+    "michigan_holdout": {
+      "start_utc": "2026-02-15T00:00:00",
+      "end_utc": "2026-04-01T00:00:00",
+      "scheduled_issues": 201489,
+      "verified_positive_windows": 1271,
+      "verified_negative_windows": 104404,
+      "unverified_windows": 95814,
+      "events": 469
+    },
+    "indiana_holdout": {
+      "start_utc": "2026-02-15T00:00:00",
+      "scheduled_issues": 87762,
+      "events": 14
+    }
+  },
+  "protocol": {
+    "task": "One crew dispatches at most one verification per station per 30 minutes.",
+    "cooldown": "cooldown_selection from iem_alert_physical_comparison (station, 30-minute horizon).",
+    "detection_rate": "Events hit / all verified ice events in the window.",
+    "detection_rate_scored": "Events hit / verified ice events at stations that produced a score.",
+    "task_precision": "Events hit / dispatched tasks; unresolved and verified-false tasks both count against it.",
+    "lead_time": "First alert for the event minus the event's first Ice report, in minutes.",
+    "false_verified_task": "Dispatched task whose 30-minute window was verified as having no ice onset.",
+    "unverified_task": "Dispatched task whose outcome the archive never resolved; unknown, not false."
+  },
+  "policies": {
+    "prior_calibration": "\u9759\u6001\u56fa\u5b9a\u9608\u503c\uff08\u6821\u51c6\u671f\u8d1f\u6837\u672c 0.99 \u5206\u4f4d\uff09",
+    "station_rolling": "\u9010\u7ad9 14 \u5929\u6eda\u52a8\u5206\u4f4d\uff08\u4efb\u52a1\u9884\u7b97\u8c03\u5e73\uff09",
+    "global_rolling": "\u5168\u7f51 14 \u5929\u6eda\u52a8\u5206\u4f4d\uff08\u540c\u4e00\u9884\u7b97\uff09",
+    "causal_negative": "\u4ec5\u7528\u5df2\u6838\u5b9e\u8d1f\u6837\u672c\u7684 14 \u5929\u5206\u4f4d",
+    "station_shrunk": "\u9010\u7ad9/\u5168\u7f51\u6eda\u52a8\u5206\u4f4d\u51f8\u7ec4\u5408",
+    "alert_rate_aci": "ACI \u5728\u7ebf\u901f\u7387\u63a7\u5236\uff08\u03b3=0.01\uff09"
+  },
+  "settings_reused": {
+    "fixed": {
+      "static_cutoff": 0.0093997470283963,
+      "station_rolling": {
+        "quantile": 0.99833984375,
+        "fallback_cutoff": 0.011785064648801
+      },
+      "global_rolling": {
+        "quantile": 0.9945068359375001,
+        "fallback_cutoff": 0.010602852202105
+      },
+      "causal_negative": {
+        "quantile": 0.994140625,
+        "fallback_cutoff": 0.0105945271592611
+      },
+      "station_shrunk": {
+        "weight_station": 1.0,
+        "quantile": 0.99833984375,
+        "global_quantile": 0.9945068359375001
+      },
+      "alert_rate_aci": {
+        "gamma": 0.01,
+        "alert_rate": 0.015343255258210188
+      }
+    },
+    "both": {
+      "static_cutoff": 0.0590178364547363,
+      "station_rolling": {
+        "quantile": 0.9940673828125,
+        "fallback_cutoff": 0.0696045662748439
+      },
+      "global_rolling": {
+        "quantile": 0.9795166015625,
+        "fallback_cutoff": 0.0465902996202248
+      },
+      "causal_negative": {
+        "quantile": 0.984375,
+        "fallback_cutoff": 0.0506669943077151
+      },
+      "station_shrunk": {
+        "weight_station": 1.0,
+        "quantile": 0.9940673828125,
+        "global_quantile": 0.9795166015625
+      },
+      "alert_rate_aci": {
+        "gamma": 0.01,
+        "alert_rate": 0.01019486566744566
+      }
+    },
+    "physical_boosted": {
+      "static_cutoff": 0.197641288490638,
+      "station_rolling": {
+        "quantile": 0.99609375,
+        "fallback_cutoff": 0.274110262564205
+      },
+      "global_rolling": {
+        "quantile": 0.9927490234374999,
+        "fallback_cutoff": 0.2137420595683859
+      },
+      "causal_negative": {
+        "quantile": 0.993115234375,
+        "fallback_cutoff": 0.2104869372089278
+      },
+      "station_shrunk": {
+        "weight_station": 1.0,
+        "quantile": 0.99609375,
+        "global_quantile": 0.9927490234374999
+      },
+      "alert_rate_aci": {
+        "gamma": 0.01,
+        "alert_rate": 0.008490450000878565
+      }
+    },
+    "local_thermal": {
+      "static_cutoff": 0.1752920988658114,
+      "station_rolling": {
+        "quantile": 0.99599609375,
+        "fallback_cutoff": 0.2444465193358643
+      },
+      "global_rolling": {
+        "quantile": 0.992724609375,
+        "fallback_cutoff": 0.1906753151245229
+      },
+      "causal_negative": {
+        "quantile": 0.99306640625,
+        "fallback_cutoff": 0.189426407168753
+      },
+      "station_shrunk": {
+        "weight_station": 1.0,
+        "quantile": 0.99599609375,
+        "global_quantile": 0.992724609375
+      },
+      "alert_rate_aci": {
+        "gamma": 0.01,
+        "alert_rate": 0.008536135369260775
+      }
+    }
+  },
+  "calibration_task_budget": 833,
+  "reconciliation": {
+    "cells_checked": 144,
+    "mismatches": 0
+  },
+  "reachable_ceiling": {
+    "events_total": 469,
+    "events_reached_by_any_policy": 109,
+    "events_reached_by_two_or_more_policies": 76,
+    "events_never_reached": 360,
+    "per_model": {
+      "fixed": 11,
+      "both": 47,
+      "physical_boosted": 45,
+      "local_thermal": 54
+    },
+    "note": "Union over the six committed policies. It bounds what threshold choice can reach with these scores and this 30-minute cooldown; it is not a deployable policy, because running every threshold at once would multiply the dispatch workload."
+  },
+  "reachability_at_static_cutoff": {
+    "fixed": {
+      "events_total": 469,
+      "events_with_score_above_static_cutoff": 3,
+      "events_without_any_score": 1,
+      "share_reachable_at_static_cutoff": 0.006396588486140725
+    },
+    "both": {
+      "events_total": 469,
+      "events_with_score_above_static_cutoff": 1,
+      "events_without_any_score": 1,
+      "share_reachable_at_static_cutoff": 0.0021321961620469083
+    },
+    "physical_boosted": {
+      "events_total": 469,
+      "events_with_score_above_static_cutoff": 24,
+      "events_without_any_score": 1,
+      "share_reachable_at_static_cutoff": 0.0511727078891258
+    },
+    "local_thermal": {
+      "events_total": 469,
+      "events_with_score_above_static_cutoff": 30,
+      "events_without_any_score": 1,
+      "share_reachable_at_static_cutoff": 0.06396588486140725
+    }
+  },
+  "workload_detection_curve": {
+    "method": "Plain static cutoff at successive quantiles of verified calibration/holdout negatives, same 30-minute station cooldown. Shows what extra dispatch work buys before any adaptive policy is applied.",
+    "quantiles": [
+      0.9,
+      0.95,
+      0.98,
+      0.99,
+      0.995,
+      0.997,
+      0.999,
+      1.0
+    ]
+  },
+  "aci_vs_static_bootstrap": {
+    "hits_a": 36,
+    "hits_b": 27,
+    "delta": 9,
+    "stations": 36,
+    "bootstrap_draws": 1000,
+    "delta_ci95": [
+      -2.0,
+      20.0
+    ],
+    "share_draws_with_positive_delta": 0.926,
+    "interval_excludes_zero": false
+  },
+  "aci_vs_matched_workload_static": {
+    "target_tasks": 955,
+    "static_cutoff_at_matched_workload": 0.1482133104578888,
+    "tasks": 954,
+    "events_hit": 35,
+    "task_precision": 0.03668763102725367,
+    "hits_above_matched_static": 1,
+    "note": "A static cutoff tuned to the controller's exact dispatch count. Any hit difference against this row is what the online controller adds on top of a plain workload increase; a difference near zero means the gain was the larger workload, not the adaptation."
+  },
+  "aci_gamma_sensitivity": {
+    "method": "Same holdout, same start threshold and target alert rate, only gamma varies. Shows whether the reported hit count depends on one tuned value.",
+    "hits_range": [
+      30,
+      38
+    ],
+    "tasks_per_day_range": [
+      20.726,
+      34.1115
+    ],
+    "precision_holds": "Every gamma trades precision for workload; none restores the ceiling."
+  },
+  "scope": "Public-data offline replay. Michigan RWIS observations stand in for mobile thermometry and camera wetness; lead times are replay lead times against archived station reports, not field-verified warning times. Unverified windows are unknown outcomes, not false alarms.",
+  "question": "What sits behind the headline hit counts: detection rate, precision, unresolved work, lead-time shape, and the ceiling any threshold policy could reach under this protocol?"
+}

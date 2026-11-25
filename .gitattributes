@@ -1,0 +1,15 @@
+# Cross-platform hash stability.
+#
+# data/replay/manifest.json records the sha256 of the gzipped ledgers, and the
+# replay endpoint refuses to serve a ledger whose hash does not match. Any
+# end-of-line translation on checkout would change those bytes and turn every
+# replay request into a 503 on the other operating system.
+#
+# Marking the ledgers binary keeps line endings out of the picture entirely, and
+# leaves the gzip stream exactly as the export script wrote it.
+data/replay/*.csv.gz binary
+
+# Python sources and docs stay text so diffs remain reviewable.
+*.py   text
+*.md   text
+*.json text

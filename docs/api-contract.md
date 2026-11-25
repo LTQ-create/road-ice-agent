@@ -12,6 +12,7 @@
 | POST `/api/runs/{run_id}/inspections/{case_id}/receipt` | 将模拟现场结果绑定到核查任务，200 |
 | POST `/api/runs/{run_id}/inspections/control` | 用 `road_id` 和当前 `evaluation_id` 登记低风险对照核查，200 |
 | GET `/api/runs/{run_id}/inspection-dataset` | 下载当前运行的结构化核查样本 JSON |
+| GET `/api/replay/ice-warning?dataset=mi\|in` | 只读回放公开数据实验的告警策略结果；不写状态、不参与线上判定 |
 
 评估请求示例（实际时间不得早于本运行当前时刻）：
 
@@ -53,3 +54,61 @@
 运行返回 `active_inspections`（路段到当前任务 ID）和 `inspection_cases`（含任务发起时的评估及证据）。同一路段、核查类型和依据一致时复用任务。新观测或预测使依据变化时建立新任务，旧任务可继续回填。回执提交 `finding`（`ice_present`、`no_ice_found` 或 `inconclusive`）及可选 `notes`。模拟核查时点取当前场景时间，另存回执录入时间。同内容重试复用回执，冲突回执返回 409。回执为独立模拟记录，风险评估仍由观测入口更新。
 
 对照核查可为当前未生成核查建议的低风险路段补录现场结果。相同路段和评估复用一次对照任务。数据文件保留任务来源、发起时的证据和预测、回执结果与时间。待回执任务的 `inspection` 为 null，现场备注保留在工作台。导出标记为模拟数据，人工选择的对照任务也保留选择来源。
+
+---
+
+## 只读回放接口 `GET /api/replay/ice-warning`
+
+回答的问题是："955 次任务 / 36 次命中是怎么算出来的。" 数据来自随仓库分发的紧凑账本
+`data/replay/ledger-{mi,in}.csv.gz`（逐次签发分数），因此干净克隆无需原始归档、无需重训模型
+即可复现。**该接口不读取运行状态、不调用线上规则引擎，结果不构成任何实时风险判定。**
+
+### 参数
+
+| 参数 | 取值 | 默认 | 说明 |
+|---|---|---|---|
+| `dataset` | `mi`、`in` | `mi` | `mi`＝密歇根留出期；`in`＝印第安纳外部留出集 |
+
+### 响应要点
+
+- `simulated: true`、`data_mode: "offline_replay"`：始终为离线回放。
+- `source`：数据网络、来源 URL、窗口起止、天数、签发数、站点数、可核实事件数。
+- `ledger_sha256`：与 `data/replay/manifest.json` 的记录一致，可离线校验。
+- `baseline`：静态固定阈值策略，含 `parameters.cutoff` 与 `rule`。
+- `controller`：在线速率控制（ACI）策略，含 `gamma`、`target_alert_rate`、`rule`。
+- `matched_workload_static`：把静态阈值放宽到与控制器**相同任务量**后的结果，
+  用于说明命中增量中有多少来自工作量而非自适应机制。
+- `disclaimer.must_show_in_ui: true`：前端必须在同一屏渲染边界说明。
+
+`dataset=in` 没有已提交的控制器阈值与同工作量对照，因此
+`controller`、`matched_workload_static`、`baseline.metrics.lead_minutes`
+**显式返回 `null`**，键始终存在，不省略。
+
+### 指标口径
+
+| 字段 | 含义 |
+|---|---|
+| `tasks` | 派工次数（站级 30 分钟冷却内每站最多一次） |
+| `events_hit` | 命中事件数（站点 × 首次结冰时刻去重） |
+| `verified_false_tasks` | 已核实为"无结冰起始"的任务 |
+| `unverified_tasks` | 归档未给出结论的任务；**未知，不是误报** |
+| `task_precision` | `events_hit / tasks`，未核实任务计入分母 |
+| `detection_rate` | `events_hit / source.events` |
+| `tasks_per_day` | `tasks / source.window_days` |
+| `lead_minutes` | 首次命中到事件时刻的分位（p10/p50/p90/max） |
+
+### 状态码
+
+| 情况 | 状态码 | 说明 |
+|---|---|---|
+| 正常 | 200 | 附带 `Cache-Control: public, max-age=3600` |
+| `dataset` 不在白名单 | 400 | `detail` 列出允许值 |
+| 账本或清单缺失 | 503 | 不暴露文件系统路径 |
+| 账本 sha256 与清单不符 | 503 | 校验失败即拒绝服务，避免返回不可信数字 |
+
+### 边界
+
+回放为**公开数据离线回放上限**，非中国公路实测；移动测温与路面状态由固定站档案记录代理；
+提前量相对归档报文时刻计算。可核对基线见
+`experiments/results/iem-alert-quality-profile/alert-quality.csv`，接口逐项断言见
+`backend/tests/test_replay.py`。

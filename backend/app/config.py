@@ -15,6 +15,9 @@ class Settings:
     workflow_version: str = ""
     model_id: str = ""
     timeout_seconds: float = 30
+    # Where the read-only replay ledger lives. Overridable so tests can point the
+    # endpoint at a scratch copy without moving the rest of the data directory.
+    replay_dir: Path = ROOT / "data" / "replay"
 
     @property
     def cloud_configured(self) -> bool:

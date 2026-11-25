@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from .agentarts import AgentArts, utc_now
 from .config import ROOT, Settings, load_settings
 from .inspections import add_control_case, inspection_dataset, reconcile_cases
+from .replay import LedgerUnavailable, build_response, load_dataset
 from .schemas import ControlInspection, EvaluateRequest, InspectionReceipt, Observation, SurfaceForecast
 from .storage import Store
 
@@ -197,6 +198,28 @@ def create_app(settings: Settings | None = None):
     @app.get("/api/scenarios")
     def list_scenarios():
         return {"scenarios": scenarios, "simulated": True}
+
+    # Read-only replay of the published offline experiment. It never touches run
+    # state, never calls the live rule engine, and is deterministic for a given
+    # ledger, so the response is cacheable.
+    replay_root = settings.replay_dir
+    replay_datasets = {"mi", "in"}
+
+    @app.get("/api/replay/ice-warning")
+    def replay_ice_warning(dataset: str = "mi"):
+        if dataset not in replay_datasets:
+            raise HTTPException(400, f"不支持的 dataset；可选值为 {sorted(replay_datasets)}")
+        try:
+            manifest = json.loads((replay_root / "manifest.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raise HTTPException(503, "回放清单不可用") from None
+        try:
+            loaded = load_dataset(replay_root, dataset)
+        except LedgerUnavailable as error:
+            # Keep filesystem paths out of the response.
+            raise HTTPException(503, str(error)) from None
+        payload = build_response(loaded, manifest, include_controller=dataset == "mi")
+        return JSONResponse(payload, headers={"Cache-Control": "public, max-age=3600"})
 
     @app.post("/api/scenarios/{scenario_id}/runs", status_code=201)
     async def create_run(scenario_id: str):

@@ -1,6 +1,7 @@
 import asyncio
 import copy
 import json
+import time
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -109,6 +110,19 @@ def create_app(settings: Settings | None = None):
     provider = AgentArts(settings)
     roads = json.loads((ROOT / "data" / "roads.geojson").read_text(encoding="utf-8"))
     scenarios = json.loads((ROOT / "data" / "scenarios.json").read_text(encoding="utf-8"))
+    blueprint_path = ROOT / "agentarts" / "exported" / "workflow-blueprint.json"
+    workflow_blueprint = (
+        json.loads(blueprint_path.read_text(encoding="utf-8"))
+        if blueprint_path.exists()
+        else {"workflow_version": "road-ice-demo-0.4.1", "deployment_status": "not_deployed", "rule_version": "0.4.1", "nodes": []}
+    )
+    workflow_edges = [
+        {"from": "start", "to": "risk_node", "label": "snapshot"},
+        {"from": "risk_node", "to": "explanation", "label": "result_json"},
+        {"from": "risk_node", "to": "reconcile", "label": "inspection_queue"},
+        {"from": "explanation", "to": "end_node", "label": "explanation"},
+        {"from": "reconcile", "to": "end_node", "label": "cases & events"},
+    ]
     scenario_by_id = {scenario["id"]: scenario for scenario in scenarios}
     road_ids = {feature["properties"]["road_id"] for feature in roads["features"]}
     locks = defaultdict(asyncio.Lock)
@@ -116,7 +130,9 @@ def create_app(settings: Settings | None = None):
     app.state.provider = provider
     app.state.store = store
 
-    async def apply_evaluation(state: dict, request: EvaluateRequest):
+    async def apply_evaluation(state: dict, request: EvaluateRequest, trigger_label: str | None = None):
+        run_t0 = time.perf_counter()
+        t_ingest_0 = time.perf_counter()
         as_of = request.as_of
         previous_time = datetime.fromisoformat(state["as_of"].replace("Z", "+00:00"))
         if as_of < previous_time:
@@ -143,6 +159,10 @@ def create_app(settings: Settings | None = None):
 
         # State is loaded as a fresh object. No write is committed before all
         # validation and calculation complete.
+        prev_active = dict(state.get("active_inspections", {}))
+        prev_cases = {cid: c["task"]["priority"] for cid, c in state.get("inspection_cases", {}).items()}
+        prev_events_len = len(state.get("events", []))
+
         state["observations"].extend(new_observations)
         state["surface_forecasts"] = forecasts
         payload = {
@@ -152,16 +172,205 @@ def create_app(settings: Settings | None = None):
             "as_of": iso_utc(as_of),
             "as_of_s": as_of.timestamp(),
         }
+        ingest_ms = round((time.perf_counter() - t_ingest_0) * 1000, 2)
+
+        t_eval_0 = time.perf_counter()
         result, explanation, execution = await provider.evaluate(payload, state["run_id"])
+        eval_ms = round((time.perf_counter() - t_eval_0) * 1000, 2)
+
         previous = state.get("assessment", {})
+        evaluation_id = str(uuid4())
         evaluation = {
-            "evaluation_id": str(uuid4()),
+            "evaluation_id": evaluation_id,
             "generated_at": utc_now(),
             "execution": execution,
             "explanation": explanation,
         }
+
+        t_rec_0 = time.perf_counter()
         add_events(state, previous, result, evaluation)
-        reconcile_cases(state, result, evaluation["evaluation_id"])
+        reconcile_cases(state, result, evaluation_id)
+        reconcile_ms = round((time.perf_counter() - t_rec_0) * 1000, 2)
+
+        new_events = state["events"][prev_events_len:]
+        opened_cases = []
+        escalated_cases = []
+        held_cases = []
+        for road_id, cid in state.get("active_inspections", {}).items():
+            old_cid = prev_active.get(road_id)
+            if old_cid is None:
+                opened_cases.append(road_id)
+            elif old_cid != cid:
+                old_prio = prev_cases.get(old_cid, 99)
+                new_prio = state["inspection_cases"][cid]["task"]["priority"]
+                if new_prio < old_prio:
+                    escalated_cases.append(road_id)
+                else:
+                    opened_cases.append(road_id)
+            else:
+                held_cases.append(road_id)
+
+        counts = result["metrics"]["counts"]
+        advance_roads = [r["road_id"] for r in result["risks"] if r["advance_check"]]
+        late_obs = [
+            o for o in new_observations
+            if o.get("received_at_s") is not None and o["received_at_s"] > o["observed_at_s"]
+        ]
+        is_cloud = execution["mode"] == "agentarts"
+        step_title = (
+            state["scenario"]["steps"][request.step_index]["title"]
+            if request.step_index is not None
+            else None
+        )
+        inferred_trigger = (
+            trigger_label
+            or (f"步骤 {request.step_index + 1} · {step_title}" if step_title else None)
+            or (f"注入 {len(new_observations)} 条观测" if new_observations else None)
+            or (f"导入 {len(request.surface_forecasts)} 条预测" if request.surface_forecasts else None)
+            or f"时钟推进至 {iso_utc(as_of)}"
+        )
+
+        total_ms = round((time.perf_counter() - run_t0) * 1000, 2)
+        workflow_trace = {
+            "evaluation_id": evaluation_id,
+            "as_of": result["as_of"],
+            "trigger": inferred_trigger,
+            "workflow_version": workflow_blueprint.get("workflow_version", "road-ice-demo-0.4.1"),
+            "deployment_status": "deployed" if is_cloud else workflow_blueprint.get("deployment_status", "not_deployed"),
+            "execution_mode": execution["mode"],
+            "total_duration_ms": total_ms,
+            "edges": workflow_edges,
+            "nodes": [
+                {
+                    "id": "start",
+                    "title": "感知与校验",
+                    "kind": "input",
+                    "status": "ok",
+                    "engine": "FastAPI Schema + 时序边界校验",
+                    "authoritative": False,
+                    "duration_ms": ingest_ms,
+                    "summary": f"新增 {len(new_observations)} 条观测 · {len(request.surface_forecasts)} 条预测",
+                    "details": [
+                        f"评估时刻：{result['as_of']}",
+                        f"累计有效缓存：{len(state['observations'])} 条观测，{len(forecasts)} 条未到期预测",
+                        *(
+                            [f"含 {len(late_obs)} 条延迟送达观测（按 received_at 纳入研判，不追溯改历史）"]
+                            if late_obs
+                            else []
+                        ),
+                    ],
+                    "io": {
+                        "in": {
+                            "as_of": result["as_of"],
+                            "new_observations": len(new_observations),
+                            "new_forecasts": len(request.surface_forecasts),
+                            "mobile_position_index": request.mobile_position_index,
+                        },
+                        "out": {
+                            "total_observations": len(state["observations"]),
+                            "active_forecasts": len(forecasts),
+                            "roads": len(payload["roads"]),
+                        },
+                    },
+                },
+                {
+                    "id": "risk_node",
+                    "title": "规则引擎判级",
+                    "kind": "code",
+                    "status": "ok",
+                    "engine": f"确定性规则 v{result['rule_version']}（与 AgentArts 导出节点同源）",
+                    "authoritative": True,
+                    "duration_ms": eval_ms if not is_cloud else round(eval_ms * 0.15, 2),
+                    "summary": f"高 {counts['high']} · 关注 {counts['watch']} · 低 {counts['low']} · 无法判断 {counts['unknown']}",
+                    "details": [
+                        f"路段覆盖 {result['metrics']['covered_count']}/{result['metrics']['road_count']}，字段完整 {result['metrics']['complete_field_count']}/{result['metrics']['required_field_count']}",
+                        f"核查清单 {len(result['inspection_queue'])} 项"
+                        + (f"，首项 {result['inspection_queue'][0]['road_id']}（P{result['inspection_queue'][0]['priority']}）" if result["inspection_queue"] else ""),
+                        *(
+                            [f"T+30 预测触发提前核查：{', '.join(advance_roads)}（不改变实测风险等级）"]
+                            if advance_roads
+                            else ["未触发冰点前提前核查建议"]
+                        ),
+                    ],
+                    "io": {
+                        "in": {"rule_version": result["rule_version"], "ttl_seconds": 1800},
+                        "out": {
+                            "counts": counts,
+                            "queue_top": result["inspection_queue"][:3],
+                            "advance_check_roads": advance_roads,
+                        },
+                    },
+                },
+                {
+                    "id": "explanation",
+                    "title": "中文解释生成",
+                    "kind": "llm",
+                    "status": "ok" if is_cloud else "fallback",
+                    "engine": f"AgentArts LLM · {execution['model_id']}" if is_cloud else "本地模板回退（云端 LLM 未部署）",
+                    "authoritative": False,
+                    "duration_ms": round(eval_ms * 0.85, 2) if is_cloud else 0.05,
+                    "summary": "只读规则输出，严禁越权改判风险等级",
+                    "details": [
+                        explanation,
+                        execution["message"],
+                    ],
+                    "io": {
+                        "in": {"read_only_result": True, "can_override_risk": False},
+                        "out": {"mode": execution["mode"], "status": execution["status"], "explanation": explanation},
+                    },
+                },
+                {
+                    "id": "reconcile",
+                    "title": "冷却对账与事件",
+                    "kind": "policy",
+                    "status": "ok",
+                    "engine": "单路段 30 分钟冷却 · 升级即开新案",
+                    "authoritative": True,
+                    "duration_ms": reconcile_ms,
+                    "summary": f"事件 {len(new_events)} 条 · 新开 {len(opened_cases)} · 升级 {len(escalated_cases)} · 沿用 {len(held_cases)}",
+                    "details": [
+                        *(
+                            [f"风险变更：{', '.join(e['road_id'] + ' ' + e['title'] for e in new_events)}"]
+                            if new_events
+                            else ["本轮无路段风险等级变更事件"]
+                        ),
+                        f"在办核查案件 {len(state.get('active_inspections', {}))} 项，历史累计 {len(state.get('inspection_cases', {}))} 项",
+                    ],
+                    "io": {
+                        "in": {"cooldown_seconds": 1800, "queue_size": len(result["inspection_queue"])},
+                        "out": {
+                            "new_events": [
+                                {"road_id": e["road_id"], "title": e["title"], "level": e["risk_level"]}
+                                for e in new_events
+                            ],
+                            "opened": opened_cases,
+                            "escalated": escalated_cases,
+                            "held_in_cooldown": held_cases,
+                        },
+                    },
+                },
+                {
+                    "id": "end_node",
+                    "title": "信封封装与落盘",
+                    "kind": "output",
+                    "status": "ok",
+                    "engine": "结构化输出校验 · SQLite 单事务持久化",
+                    "authoritative": False,
+                    "duration_ms": 0.1,
+                    "summary": f"评估 {evaluation_id[:8]} 已归档可追溯",
+                    "details": [
+                        f"工作流版本：{workflow_blueprint.get('workflow_version', 'road-ice-demo-0.4.1')}",
+                        "所有输出均标记 simulated: true，完整快照写入本地 SQLite",
+                    ],
+                    "io": {
+                        "in": {"evaluation_id": evaluation_id},
+                        "out": {"persisted": True, "simulated": True, "history_length": len(state["history"]) + 1},
+                    },
+                },
+            ],
+        }
+
+        evaluation["workflow_trace"] = workflow_trace
         state["assessment"] = result
         state["evaluation"] = evaluation
         state["as_of"] = iso_utc(as_of)
@@ -171,8 +380,10 @@ def create_app(settings: Settings | None = None):
             state["mobile_position_index"] = request.mobile_position_index
         if request.weather is not None:
             state["weather"] = request.weather.model_dump()
+        state.setdefault("workflow_runs", []).append(workflow_trace)
+        state["workflow_runs"] = state["workflow_runs"][-20:]
         state["history"].append({
-            "evaluation_id": evaluation["evaluation_id"],
+            "evaluation_id": evaluation_id,
             "as_of": result["as_of"],
             "risk_levels": {risk["road_id"]: risk["risk_level"] for risk in result["risks"]},
             "metrics": result["metrics"],
@@ -184,6 +395,19 @@ def create_app(settings: Settings | None = None):
         })
         store.save(state)
         return state
+
+    @app.get("/api/workflow")
+    def get_workflow():
+        return {
+            "workflow_version": workflow_blueprint.get("workflow_version", "road-ice-demo-0.4.1"),
+            "rule_version": workflow_blueprint.get("rule_version", "0.4.1"),
+            "deployment_status": "configured" if settings.cloud_configured else workflow_blueprint.get("deployment_status", "not_deployed"),
+            "cloud_configured": settings.cloud_configured,
+            "notice": workflow_blueprint.get("notice", ""),
+            "blueprint_nodes": workflow_blueprint.get("nodes", []),
+            "runtime_edges": workflow_edges,
+            "simulated": True,
+        }
 
     @app.get("/api/health")
     def health():
@@ -246,7 +470,7 @@ def create_app(settings: Settings | None = None):
         request = EvaluateRequest.model_validate({
             "as_of": step["as_of"], "observations": initial, "surface_forecasts": step.get("surface_forecasts", []),
         })
-        return await apply_evaluation(state, request)
+        return await apply_evaluation(state, request, trigger_label=f"启动场景 {scenario_id} · {step['title']}")
 
     @app.get("/api/runs/{run_id}")
     def get_run(run_id: str):

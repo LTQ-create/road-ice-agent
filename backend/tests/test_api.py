@@ -343,3 +343,21 @@ def test_field_cooldown_holds_repeat_tasks_but_opens_escalations(client):
         assert "priority" in task
         if task["road_id"] in queued:
             assert task["priority"] == queued[task["road_id"]]["priority"]
+
+
+def test_workflow_endpoint_and_evaluation_trace_are_persisted(client):
+    wf = client.get("/api/workflow")
+    assert wf.status_code == 200
+    meta = wf.json()
+    assert meta["rule_version"] == "0.4.1"
+    assert meta["deployment_status"] == "not_deployed"
+    assert len(meta["runtime_edges"]) >= 5
+
+    run = client.post("/api/scenarios/B/runs", json={}).json()
+    trace = run["evaluation"]["workflow_trace"]
+    assert trace["execution_mode"] == "local_rules"
+    assert [node["id"] for node in trace["nodes"]] == ["start", "risk_node", "explanation", "reconcile", "end_node"]
+    assert next(n for n in trace["nodes"] if n["id"] == "risk_node")["authoritative"] is True
+    assert next(n for n in trace["nodes"] if n["id"] == "explanation")["status"] == "fallback"
+    assert len(run["workflow_runs"]) == 1
+    assert client.get(f"/api/runs/{run['run_id']}").json() == run

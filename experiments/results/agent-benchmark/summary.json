@@ -1,0 +1,12 @@
+{
+  "total_cases": 50,
+  "execution_mode": "deterministic_planner",
+  "task_completion_rate": 1.0,
+  "guardrail_alignment_rate": 1.0,
+  "citation_grounding_rate": 1.0,
+  "nominal_tool_success_rate": 1.0,
+  "self_correction_verified_cases": 7,
+  "loop_interception_verified_cases": 7,
+  "avg_latency_ms": 0.314,
+  "p95_latency_ms": 0.44
+}

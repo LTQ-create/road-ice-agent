@@ -11,6 +11,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from .agent.routes import create_agent_router
 from .agentarts import AgentArts, utc_now
 from .config import ROOT, Settings, load_settings
 from .inspections import add_control_case, inspection_dataset, reconcile_cases
@@ -536,6 +537,8 @@ def create_app(settings: Settings | None = None):
             }
             store.save(state)
             return state
+
+    app.include_router(create_agent_router(store=store, roads=roads, locks=locks))
 
     # The built SPA uses only tabs at /. API routes remain genuine JSON 404s.
     dist = ROOT / "frontend" / "dist"

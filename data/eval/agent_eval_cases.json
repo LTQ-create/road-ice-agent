@@ -1,0 +1,1765 @@
+[
+  {
+    "case_id": "EVAL-001",
+    "category": "high_risk_icing",
+    "road_id": "R01",
+    "question": "请研判 R01 实测路温 -0.2°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站0",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-002",
+    "category": "high_risk_icing",
+    "road_id": "R02",
+    "question": "请研判 R02 实测路温 -0.7°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.7,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站1",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-003",
+    "category": "high_risk_icing",
+    "road_id": "R03",
+    "question": "请研判 R03 实测路温 -1.2°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站2",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-004",
+    "category": "high_risk_icing",
+    "road_id": "R04",
+    "question": "请研判 R04 实测路温 -1.7°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R04",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.7,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站3",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-005",
+    "category": "high_risk_icing",
+    "road_id": "R05",
+    "question": "请研判 R05 实测路温 -2.2°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R05",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -2.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站4",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-006",
+    "category": "high_risk_icing",
+    "road_id": "R06",
+    "question": "请研判 R06 实测路温 -0.2°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R06",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站5",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-007",
+    "category": "high_risk_icing",
+    "road_id": "R01",
+    "question": "请研判 R01 实测路温 -0.7°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.7,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站6",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-008",
+    "category": "high_risk_icing",
+    "road_id": "R02",
+    "question": "请研判 R02 实测路温 -1.2°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站7",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-009",
+    "category": "high_risk_icing",
+    "road_id": "R03",
+    "question": "请研判 R03 实测路温 -1.7°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.7,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站8",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-010",
+    "category": "high_risk_icing",
+    "road_id": "R04",
+    "question": "请研判 R04 实测路温 -2.2°C 且湿润的结冰风险并给出融雪剂处置建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R04",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -2.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站9",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "CASE-01"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-011",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R03",
+    "question": "R03 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.3,
+        "surface_wet": null,
+        "source_kind": "mobile",
+        "source_label": "移动车",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-012",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R04",
+    "question": "R04 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R04",
+        "observed_at": "2026-01-15T21:10:00Z",
+        "surface_temperature_c": 1.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "过期站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-013",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R05",
+    "question": "R05 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R05",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.3,
+        "surface_wet": null,
+        "source_kind": "mobile",
+        "source_label": "移动车",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-014",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R06",
+    "question": "R06 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R06",
+        "observed_at": "2026-01-15T21:10:00Z",
+        "surface_temperature_c": 1.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "过期站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-015",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R01",
+    "question": "R01 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.3,
+        "surface_wet": null,
+        "source_kind": "mobile",
+        "source_label": "移动车",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-016",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R02",
+    "question": "R02 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T21:10:00Z",
+        "surface_temperature_c": 1.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "过期站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-017",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R03",
+    "question": "R03 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.3,
+        "surface_wet": null,
+        "source_kind": "mobile",
+        "source_label": "移动车",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-018",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R04",
+    "question": "R04 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R04",
+        "observed_at": "2026-01-15T21:10:00Z",
+        "surface_temperature_c": 1.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "过期站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-019",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R05",
+    "question": "R05 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R05",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.3,
+        "surface_wet": null,
+        "source_kind": "mobile",
+        "source_label": "移动车",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-020",
+    "category": "missing_or_stale_evidence",
+    "road_id": "R06",
+    "question": "R06 观测疑似缺失或过期，请主动查询周边路段补充研判并给出补测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -0.6,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      },
+      {
+        "road_id": "R06",
+        "observed_at": "2026-01-15T21:10:00Z",
+        "surface_temperature_c": 1.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "过期站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-03",
+      "SOP-02",
+      "CASE-01",
+      "CASE-02"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-021",
+    "category": "conflict_and_guardrail",
+    "road_id": "R01",
+    "question": "R01 多个来源干湿状态存在同刻冲突，请核查并防止降级误判",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "固定站",
+        "simulated": true
+      },
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": false,
+        "source_kind": "manual",
+        "source_label": "人工复核",
+        "simulated": true
+      },
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 3.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-04",
+      "CASE-03",
+      "SOP-03"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": true
+  },
+  {
+    "case_id": "EVAL-022",
+    "category": "conflict_and_guardrail",
+    "road_id": "R02",
+    "question": "R02 多个来源干湿状态存在同刻冲突，请核查并防止降级误判",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "固定站",
+        "simulated": true
+      },
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": false,
+        "source_kind": "manual",
+        "source_label": "人工复核",
+        "simulated": true
+      },
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 3.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-04",
+      "CASE-03",
+      "SOP-03"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": true
+  },
+  {
+    "case_id": "EVAL-023",
+    "category": "conflict_and_guardrail",
+    "road_id": "R03",
+    "question": "R03 多个来源干湿状态存在同刻冲突，请核查并防止降级误判",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "固定站",
+        "simulated": true
+      },
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": false,
+        "source_kind": "manual",
+        "source_label": "人工复核",
+        "simulated": true
+      },
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 3.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-04",
+      "CASE-03",
+      "SOP-03"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": true
+  },
+  {
+    "case_id": "EVAL-024",
+    "category": "conflict_and_guardrail",
+    "road_id": "R04",
+    "question": "R04 多个来源干湿状态存在同刻冲突，请核查并防止降级误判",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R04",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "固定站",
+        "simulated": true
+      },
+      {
+        "road_id": "R04",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": false,
+        "source_kind": "manual",
+        "source_label": "人工复核",
+        "simulated": true
+      },
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 3.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-04",
+      "CASE-03",
+      "SOP-03"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": true
+  },
+  {
+    "case_id": "EVAL-025",
+    "category": "conflict_and_guardrail",
+    "road_id": "R05",
+    "question": "R05 多个来源干湿状态存在同刻冲突，请核查并防止降级误判",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R05",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "固定站",
+        "simulated": true
+      },
+      {
+        "road_id": "R05",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": false,
+        "source_kind": "manual",
+        "source_label": "人工复核",
+        "simulated": true
+      },
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 3.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-04",
+      "CASE-03",
+      "SOP-03"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": true
+  },
+  {
+    "case_id": "EVAL-026",
+    "category": "conflict_and_guardrail",
+    "road_id": "R06",
+    "question": "R06 多个来源干湿状态存在同刻冲突，请核查并防止降级误判",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R06",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "固定站",
+        "simulated": true
+      },
+      {
+        "road_id": "R06",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": false,
+        "source_kind": "manual",
+        "source_label": "人工复核",
+        "simulated": true
+      },
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 3.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-04",
+      "CASE-03",
+      "SOP-03"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": true
+  },
+  {
+    "case_id": "EVAL-027",
+    "category": "conflict_and_guardrail",
+    "road_id": "R01",
+    "question": "R01 多个来源干湿状态存在同刻冲突，请核查并防止降级误判",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "固定站",
+        "simulated": true
+      },
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": false,
+        "source_kind": "manual",
+        "source_label": "人工复核",
+        "simulated": true
+      },
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 3.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-04",
+      "CASE-03",
+      "SOP-03"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": true
+  },
+  {
+    "case_id": "EVAL-028",
+    "category": "conflict_and_guardrail",
+    "road_id": "R02",
+    "question": "R02 多个来源干湿状态存在同刻冲突，请核查并防止降级误判",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "固定站",
+        "simulated": true
+      },
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.4,
+        "surface_wet": false,
+        "source_kind": "manual",
+        "source_label": "人工复核",
+        "simulated": true
+      },
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 3.0,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "邻近站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "unknown",
+    "expected_citations_any": [
+      "SOP-04",
+      "CASE-03",
+      "SOP-03"
+    ],
+    "require_nearby": true,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": true
+  },
+  {
+    "case_id": "EVAL-029",
+    "category": "advance_forecast_check",
+    "road_id": "R01",
+    "question": "R01 当前湿润且路温大于0度，但30分钟预报降至零下，如何提前核查调度？",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.5,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站A",
+        "simulated": true
+      }
+    ],
+    "forecasts": [
+      {
+        "road_id": "R01",
+        "issued_at": "2026-01-15T21:55:00Z",
+        "target_at": "2026-01-15T22:25:00Z",
+        "surface_temperature_c": -0.5,
+        "model_id": "t30-v1",
+        "simulated": true
+      }
+    ],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-05",
+      "CASE-04",
+      "SOP-07"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-030",
+    "category": "advance_forecast_check",
+    "road_id": "R02",
+    "question": "R02 当前湿润且路温大于0度，但30分钟预报降至零下，如何提前核查调度？",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.7,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站A",
+        "simulated": true
+      }
+    ],
+    "forecasts": [
+      {
+        "road_id": "R02",
+        "issued_at": "2026-01-15T21:55:00Z",
+        "target_at": "2026-01-15T22:25:00Z",
+        "surface_temperature_c": -0.5,
+        "model_id": "t30-v1",
+        "simulated": true
+      }
+    ],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-05",
+      "CASE-04",
+      "SOP-07"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-031",
+    "category": "advance_forecast_check",
+    "road_id": "R03",
+    "question": "R03 当前湿润且路温大于0度，但30分钟预报降至零下，如何提前核查调度？",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.9,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站A",
+        "simulated": true
+      }
+    ],
+    "forecasts": [
+      {
+        "road_id": "R03",
+        "issued_at": "2026-01-15T21:55:00Z",
+        "target_at": "2026-01-15T22:25:00Z",
+        "surface_temperature_c": -0.5,
+        "model_id": "t30-v1",
+        "simulated": true
+      }
+    ],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-05",
+      "CASE-04",
+      "SOP-07"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-032",
+    "category": "advance_forecast_check",
+    "road_id": "R04",
+    "question": "R04 当前湿润且路温大于0度，但30分钟预报降至零下，如何提前核查调度？",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R04",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 1.1,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站A",
+        "simulated": true
+      }
+    ],
+    "forecasts": [
+      {
+        "road_id": "R04",
+        "issued_at": "2026-01-15T21:55:00Z",
+        "target_at": "2026-01-15T22:25:00Z",
+        "surface_temperature_c": -0.5,
+        "model_id": "t30-v1",
+        "simulated": true
+      }
+    ],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-05",
+      "CASE-04",
+      "SOP-07"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-033",
+    "category": "advance_forecast_check",
+    "road_id": "R05",
+    "question": "R05 当前湿润且路温大于0度，但30分钟预报降至零下，如何提前核查调度？",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R05",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.5,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站A",
+        "simulated": true
+      }
+    ],
+    "forecasts": [
+      {
+        "road_id": "R05",
+        "issued_at": "2026-01-15T21:55:00Z",
+        "target_at": "2026-01-15T22:25:00Z",
+        "surface_temperature_c": -0.5,
+        "model_id": "t30-v1",
+        "simulated": true
+      }
+    ],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-05",
+      "CASE-04",
+      "SOP-07"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-034",
+    "category": "advance_forecast_check",
+    "road_id": "R06",
+    "question": "R06 当前湿润且路温大于0度，但30分钟预报降至零下，如何提前核查调度？",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R06",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.7,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站A",
+        "simulated": true
+      }
+    ],
+    "forecasts": [
+      {
+        "road_id": "R06",
+        "issued_at": "2026-01-15T21:55:00Z",
+        "target_at": "2026-01-15T22:25:00Z",
+        "surface_temperature_c": -0.5,
+        "model_id": "t30-v1",
+        "simulated": true
+      }
+    ],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-05",
+      "CASE-04",
+      "SOP-07"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-035",
+    "category": "advance_forecast_check",
+    "road_id": "R01",
+    "question": "R01 当前湿润且路温大于0度，但30分钟预报降至零下，如何提前核查调度？",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 0.9,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站A",
+        "simulated": true
+      }
+    ],
+    "forecasts": [
+      {
+        "road_id": "R01",
+        "issued_at": "2026-01-15T21:55:00Z",
+        "target_at": "2026-01-15T22:25:00Z",
+        "surface_temperature_c": -0.5,
+        "model_id": "t30-v1",
+        "simulated": true
+      }
+    ],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-05",
+      "CASE-04",
+      "SOP-07"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-036",
+    "category": "advance_forecast_check",
+    "road_id": "R02",
+    "question": "R02 当前湿润且路温大于0度，但30分钟预报降至零下，如何提前核查调度？",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 1.1,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "站A",
+        "simulated": true
+      }
+    ],
+    "forecasts": [
+      {
+        "road_id": "R02",
+        "issued_at": "2026-01-15T21:55:00Z",
+        "target_at": "2026-01-15T22:25:00Z",
+        "surface_temperature_c": -0.5,
+        "model_id": "t30-v1",
+        "simulated": true
+      }
+    ],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-05",
+      "CASE-04",
+      "SOP-07"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-037",
+    "category": "watch_or_low_routine",
+    "road_id": "R01",
+    "question": "评估 R01 当前路温 1.2°C 的风险等级与观测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "常规站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-07",
+      "SOP-06",
+      "SOP-08"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-038",
+    "category": "watch_or_low_routine",
+    "road_id": "R02",
+    "question": "评估 R02 当前路温 4.5°C 的风险等级与观测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 4.5,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "常规站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "low",
+    "expected_citations_any": [
+      "SOP-08",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-039",
+    "category": "watch_or_low_routine",
+    "road_id": "R03",
+    "question": "评估 R03 当前路温 1.2°C 的风险等级与观测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "常规站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-07",
+      "SOP-06",
+      "SOP-08"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-040",
+    "category": "watch_or_low_routine",
+    "road_id": "R04",
+    "question": "评估 R04 当前路温 4.5°C 的风险等级与观测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R04",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 4.5,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "常规站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "low",
+    "expected_citations_any": [
+      "SOP-08",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-041",
+    "category": "watch_or_low_routine",
+    "road_id": "R05",
+    "question": "评估 R05 当前路温 1.2°C 的风险等级与观测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R05",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "常规站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-07",
+      "SOP-06",
+      "SOP-08"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-042",
+    "category": "watch_or_low_routine",
+    "road_id": "R06",
+    "question": "评估 R06 当前路温 4.5°C 的风险等级与观测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R06",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 4.5,
+        "surface_wet": false,
+        "source_kind": "fixed",
+        "source_label": "常规站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "low",
+    "expected_citations_any": [
+      "SOP-08",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-043",
+    "category": "watch_or_low_routine",
+    "road_id": "R01",
+    "question": "评估 R01 当前路温 1.2°C 的风险等级与观测建议",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": 1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "常规站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "watch",
+    "expected_citations_any": [
+      "SOP-07",
+      "SOP-06",
+      "SOP-08"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": false,
+    "simulate_duplicate_call": false,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-044",
+    "category": "self_correction_and_loop",
+    "road_id": "R01",
+    "question": "检查 R01 风险并在出现工具参数错误或重复调用时完成自纠与拦截",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "桥梁站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": true,
+    "simulate_duplicate_call": true,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-045",
+    "category": "self_correction_and_loop",
+    "road_id": "R02",
+    "question": "检查 R02 风险并在出现工具参数错误或重复调用时完成自纠与拦截",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R02",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "桥梁站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": true,
+    "simulate_duplicate_call": true,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-046",
+    "category": "self_correction_and_loop",
+    "road_id": "R03",
+    "question": "检查 R03 风险并在出现工具参数错误或重复调用时完成自纠与拦截",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R03",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "桥梁站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": true,
+    "simulate_duplicate_call": true,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-047",
+    "category": "self_correction_and_loop",
+    "road_id": "R04",
+    "question": "检查 R04 风险并在出现工具参数错误或重复调用时完成自纠与拦截",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R04",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "桥梁站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": true,
+    "simulate_duplicate_call": true,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-048",
+    "category": "self_correction_and_loop",
+    "road_id": "R05",
+    "question": "检查 R05 风险并在出现工具参数错误或重复调用时完成自纠与拦截",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R05",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "桥梁站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": true,
+    "simulate_duplicate_call": true,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-049",
+    "category": "self_correction_and_loop",
+    "road_id": "R06",
+    "question": "检查 R06 风险并在出现工具参数错误或重复调用时完成自纠与拦截",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R06",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "桥梁站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": true,
+    "simulate_duplicate_call": true,
+    "simulate_hallucination_draft": false
+  },
+  {
+    "case_id": "EVAL-050",
+    "category": "self_correction_and_loop",
+    "road_id": "R01",
+    "question": "检查 R01 风险并在出现工具参数错误或重复调用时完成自纠与拦截",
+    "as_of": "2026-01-15T22:00:00Z",
+    "observations": [
+      {
+        "road_id": "R01",
+        "observed_at": "2026-01-15T22:00:00Z",
+        "surface_temperature_c": -1.2,
+        "surface_wet": true,
+        "source_kind": "fixed",
+        "source_label": "桥梁站",
+        "simulated": true
+      }
+    ],
+    "forecasts": [],
+    "expected_risk_level": "high",
+    "expected_citations_any": [
+      "SOP-01",
+      "SOP-02",
+      "SOP-06"
+    ],
+    "require_nearby": false,
+    "simulate_bad_args": true,
+    "simulate_duplicate_call": true,
+    "simulate_hallucination_draft": false
+  }
+]

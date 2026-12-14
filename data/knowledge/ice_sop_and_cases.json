@@ -1,0 +1,134 @@
+[
+  {
+    "doc_id": "SOP-01",
+    "title": "高风险实测结冰路段现场核查与融雪剂处置规程",
+    "category": "应急处置规范",
+    "tags": {
+      "risk_levels": ["high"],
+      "evidence_states": ["valid"],
+      "road_types": ["桥梁", "匝道", "城市道路", "支路", "园区道路"]
+    },
+    "content": "当路段满足有效路温<=0°C且路面湿润(high)时，立即生成verify_surface最高优先级核查任务(priority=0)。0°C至-2°C轻度结冰建议机械清扫并撒布融雪剂(NaCl用量15-20g/m^2)；-2°C至-5°C桥面与匝道易形成黑冰，须切换融冰速率更快的氯化钙或复配融雪剂(25-35g/m^2)并开启可变限速警示牌。"
+  },
+  {
+    "doc_id": "SOP-02",
+    "title": "桥梁与背阴匝道微气候优先巡检原则",
+    "category": "应急处置规范",
+    "tags": {
+      "risk_levels": ["high", "watch", "unknown"],
+      "evidence_states": ["valid", "missing", "stale"],
+      "road_types": ["桥梁", "匝道"]
+    },
+    "content": "桥面悬空上下受风冷却、背阴匝道缺乏日照，同次寒潮下桥面和匝道路面温度通常比邻近直道低1.5°C至3.5°C。同优先级核查队列中，重点桥梁与匝道(priority_site=true)必须优先派工，不得用直道干爽观测直接外推桥面安全。"
+  },
+  {
+    "doc_id": "SOP-03",
+    "title": "证据缺失或过期路段的补测与禁止降级护栏",
+    "category": "证据治理规范",
+    "tags": {
+      "risk_levels": ["unknown"],
+      "evidence_states": ["missing", "stale"],
+      "road_types": ["桥梁", "匝道", "城市道路", "支路", "园区道路"]
+    },
+    "content": "任意必要字段（路面温度或干湿状态）处于missing或stale(超过30分钟未更新)时，风险等级必须判定为unknown，严禁将其降级为low。若已测到路温<=0°C但干湿未知，生成priority=1的collect_evidence紧急补测；其余证据缺口生成priority=4或5的补测任务，并可调用相邻路段空间观测作为辅助研判参考。"
+  },
+  {
+    "doc_id": "SOP-04",
+    "title": "多源观测同刻冲突(conflict)复核操作流程",
+    "category": "证据治理规范",
+    "tags": {
+      "risk_levels": ["unknown"],
+      "evidence_states": ["conflict"],
+      "road_types": ["桥梁", "匝道", "城市道路", "支路", "园区道路"]
+    },
+    "content": "当同一路段同一最新时刻存在固定站、移动巡检或人工上报的矛盾观测值（如一方上报湿润一方上报干燥，或路温读数不一致）时，证据状态标记为conflict，风险等级锁定unknown。调度台须指派移动巡检车复核并覆盖错误传感源，复核前不得基于单一偏向值解除预警。"
+  },
+  {
+    "doc_id": "SOP-05",
+    "title": "冰前30分钟预测(check_before_freezing)预防性撒布规范",
+    "category": "预警与预防规范",
+    "tags": {
+      "risk_levels": ["watch", "low"],
+      "evidence_states": ["valid"],
+      "road_types": ["桥梁", "匝道", "城市道路"]
+    },
+    "content": "当实测路温>0°C且路面湿润、同时30分钟路温预报将降至<=0°C时，触发check_before_freezing提前核查建议(priority=2)。必须明确告知班组该状态为“预测支撑的提前核查”，而非已发生结冰；建议在结冰临界前15-20分钟对桥梁与陡坡匝道预撒布防冰液。"
+  },
+  {
+    "doc_id": "SOP-06",
+    "title": "同路段30分钟现场冷却与风险升级破冰规则",
+    "category": "调度运维规范",
+    "tags": {
+      "risk_levels": ["high", "watch", "unknown"],
+      "evidence_states": ["valid", "missing", "stale", "conflict"],
+      "road_types": ["桥梁", "匝道", "城市道路", "支路", "园区道路"]
+    },
+    "content": "为防止观测高频上报导致同一班组被重复派单，单个路段在30分钟冷却窗口内保持原核查案件并沿用派工证据；但若新评估出的任务优先级严格高于已开案件（例如由monitor_trend升级为verify_surface），须立即突破冷却限制开立升级案件并通知班组。"
+  },
+  {
+    "doc_id": "SOP-07",
+    "title": "寒潮关注级(watch)路段加密观测与移动补测标准",
+    "category": "预警与预防规范",
+    "tags": {
+      "risk_levels": ["watch"],
+      "evidence_states": ["valid"],
+      "road_types": ["桥梁", "匝道", "城市道路", "支路", "园区道路"]
+    },
+    "content": "路面温度处于0°C至2°C且路面湿润时判定为watch关注级，生成monitor_trend(priority=3)任务。调度人员应结合周边固定站与移动巡检车降温趋势（每10分钟降温幅度），每15分钟复测一次重点桥面，若路温接近0.5°C则提前备勤除冰车。"
+  },
+  {
+    "doc_id": "SOP-08",
+    "title": "跨路网模型迁移失效边界与本地滚动校准要求",
+    "category": "模型治理规范",
+    "tags": {
+      "risk_levels": ["low", "watch", "high", "unknown"],
+      "evidence_states": ["valid"],
+      "road_types": ["桥梁", "匝道", "城市道路"]
+    },
+    "content": "公开数据因果回放表明，跨区域零样本迁移会因概念漂移导致告警精准率塌缩；因此不同高速路网接入时严禁直接套用外省静态阈值，须利用本地近7天实测路温做滚动重拟合，并启用全局在线速率控制(ACI)动态平衡检出率与班组日均工作量。"
+  },
+  {
+    "doc_id": "CASE-01",
+    "title": "历史案例：冻雨夜桥面快速结冰与邻近直道温差处置",
+    "category": "历史结冰案例",
+    "tags": {
+      "risk_levels": ["high", "unknown"],
+      "evidence_states": ["valid", "missing"],
+      "road_types": ["桥梁"]
+    },
+    "content": "某高速跨江大桥夜间气温1.2°C、连接直道路面温度0.8°C，但桥面南段因无固定站导致证据缺失(missing)。调度Agent主动检索北段桥面实测-0.4°C且湿润的高风险数据后，紧急派移动巡检车补测南段，实测确认-0.7°C薄冰并提前封闭慢车道撒布氯化钙，避免早高峰连环追尾。"
+  },
+  {
+    "doc_id": "CASE-02",
+    "title": "历史案例：东侧背阴匝道传感器掉线后的轨迹误判复盘",
+    "category": "历史结冰案例",
+    "tags": {
+      "risk_levels": ["unknown"],
+      "evidence_states": ["missing", "stale"],
+      "road_types": ["匝道"]
+    },
+    "content": "东侧匝道巡检车仅轨迹经过但未上传有效路温与干湿数据，旧版系统误将其视为已覆盖。升级后强制执行“轨迹经过不等于有效观测”约束，将匝道标记为missing(unknown)并触发collect_evidence补测，随后检出匝道阴面结霜。"
+  },
+  {
+    "doc_id": "CASE-03",
+    "title": "历史案例：融雪剂撒布后传感器冲突(conflict)复核案例",
+    "category": "历史结冰案例",
+    "tags": {
+      "risk_levels": ["unknown", "low"],
+      "evidence_states": ["conflict", "valid"],
+      "road_types": ["桥梁", "城市道路"]
+    },
+    "content": "养护车撒布融雪液后，固定站光电传感器误报“结冰湿滑”，同时人工巡检员回传“路面干燥无冰”，同刻形成conflict冲突。Agent识别conflict状态并派班组二次拍照确认后，将错误传感器临时隔离并解除误报警。"
+  },
+  {
+    "doc_id": "CASE-04",
+    "title": "历史案例：冰前30分钟预警支撑的精准预防性作业",
+    "category": "历史结冰案例",
+    "tags": {
+      "risk_levels": ["watch"],
+      "evidence_states": ["valid"],
+      "road_types": ["桥梁", "匝道"]
+    },
+    "content": "傍晚路面湿润且实测路温0.9°C，T+30预报显示将降至-0.3°C。系统下发check_before_freezing提前核查建议并明确区分于已结冰，养护班组提前18分钟在桥面与东侧匝道预喷防冰液，成功将实际结冰推迟至夜间交通低谷后。"
+  }
+]
